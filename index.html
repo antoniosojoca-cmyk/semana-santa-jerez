@@ -1,497 +1,221 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Semana Santa de Jerez</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html,
-body{
-    margin:0;
-    padding:0;
-    width:100%;
-    height:100%;
-
-    background:#000;
-
-    font-family:Georgia,"Times New Roman",serif;
-
-    overflow:hidden;
+html {
+    scroll-behavior: smooth;
 }
 
-
-/* =========================
-   PORTADA
-========================= */
-
-.portada{
-    position:relative;
-
-    width:100%;
-    height:100vh;
-
-    overflow:hidden;
-
-    background:#000;
+body {
+    background: #000;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
 }
 
-
-/* =========================
-   IMÁGENES DE PORTADA
-========================= */
-
-.slide{
-    position:absolute;
-
-    inset:0;
-
-    opacity:0;
-
-    transition:opacity 2s ease-in-out;
+.portada {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
 }
 
-.slide.activa{
-    opacity:1;
+.imagen-portada {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    z-index: -2;
 }
 
-.slide img{
-    width:100%;
-    height:100%;
-
-    object-fit:cover;
-
-    display:block;
+.sombra {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        rgba(0,0,0,0.12) 60%,
+        rgba(0,0,0,0.88) 83%,
+        #000 100%
+    );
 }
 
-
-/* =========================
-   CAPA OSCURA
-========================= */
-
-.portada::after{
-    content:"";
-
-    position:absolute;
-
-    inset:0;
-
-    background:rgba(0,0,0,.22);
-
-    pointer-events:none;
+.contenido-portada {
+    width: 100%;
+    text-align: center;
+    padding: 40px 20px 55px;
+    position: relative;
 }
 
-
-/* =========================
-   CONTENIDO
-========================= */
-
-.contenido{
-    position:absolute;
-
-    z-index:5;
-
-    top:50%;
-    left:50%;
-
-    transform:translate(-50%,-50%);
-
-    width:90%;
-
-    text-align:center;
-
-    color:white;
+h1 {
+    color: #d4b574;
+    font-size: clamp(30px, 5vw, 58px);
+    font-weight: normal;
+    letter-spacing: 5px;
+    text-shadow: 0 2px 15px #000;
+    margin-bottom: 18px;
 }
 
-
-/* =========================
-   TITULO
-========================= */
-
-h1{
-    margin:0;
-
-    font-size:clamp(38px,6vw,76px);
-
-    letter-spacing:8px;
-
-    font-weight:normal;
-
-    text-shadow:0 3px 15px #000;
+.frase {
+    color: #e8e0d1;
+    font-size: clamp(16px, 2vw, 21px);
+    font-style: italic;
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0 auto 30px;
+    text-shadow: 0 2px 12px #000;
 }
 
-
-/* =========================
-   SUBTITULO
-========================= */
-
-.subtitulo{
-    margin-top:18px;
-
-    font-size:clamp(18px,2vw,28px);
-
-    letter-spacing:4px;
-
-    color:#c9a35b;
-
-    text-shadow:0 2px 8px #000;
+.boton {
+    display: inline-block;
+    color: #d4b574;
+    border: 1px solid #d4b574;
+    padding: 15px 28px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 13px;
+    transition: all 0.4s ease;
 }
 
-
-/* =========================
-   MENU
-========================= */
-
-.menu{
-    margin-top:45px;
-
-    display:flex;
-
-    justify-content:center;
-    align-items:center;
-
-    gap:32px;
-
-    flex-wrap:wrap;
+.boton:hover {
+    background: #d4b574;
+    color: #000;
 }
 
-.menu a{
-    color:#fff;
-
-    text-decoration:none;
-
-    font-size:17px;
-
-    letter-spacing:2px;
-
-    transition:color .3s ease;
-
-    text-shadow:0 2px 8px #000;
+.bienvenida {
+    min-height: 75vh;
+    padding: 110px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #050505;
 }
 
-.menu a:hover{
-    color:#c9a35b;
+.bienvenida h2 {
+    color: #d4b574;
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
 }
 
-
-/* =========================
-   BOTÓN MÚSICA
-========================= */
-
-.musica{
-    position:fixed;
-
-    right:28px;
-    bottom:28px;
-
-    width:48px;
-    height:48px;
-
-    border-radius:50%;
-
-    border:1px solid #c9a35b;
-
-    background:rgba(0,0,0,.80);
-
-    color:#c9a35b;
-
-    font-size:22px;
-
-    cursor:pointer;
-
-    z-index:30;
-
-    display:flex;
-
-    align-items:center;
-    justify-content:center;
+.bienvenida p {
+    max-width: 760px;
+    color: #d8d0c3;
+    font-size: 18px;
+    line-height: 2;
+    margin-bottom: 20px;
 }
 
-.musica:hover{
-    background:#c9a35b;
-
-    color:#050505;
+.firma {
+    margin-top: 45px;
+    color: #d4b574;
+    font-style: italic;
+    letter-spacing: 2px;
 }
 
-
-/* =========================
-   YOUTUBE OCULTO
-========================= */
-
-.youtube{
-    position:fixed;
-
-    width:1px;
-    height:1px;
-
-    left:-100px;
-    top:-100px;
-
-    opacity:0;
-
-    pointer-events:none;
-}
-
-
-/* =========================
-   MÓVIL
-========================= */
-
-@media(max-width:700px){
-
-    h1{
-        letter-spacing:4px;
+@media (max-width: 600px) {
+    .contenido-portada {
+        padding-bottom: 35px;
     }
 
-    .subtitulo{
-        letter-spacing:2px;
+    h1 {
+        letter-spacing: 3px;
     }
 
-    .menu{
-        gap:18px;
-
-        margin-top:30px;
+    .frase {
+        max-width: 340px;
     }
 
-    .menu a{
-        font-size:14px;
+    .imagen-portada {
+        object-position: center center;
     }
-
-    .musica{
-        right:15px;
-        bottom:15px;
-    }
-
 }
-
 </style>
-
 </head>
-
 
 <body>
 
+<section class="portada">
 
-<div class="portada">
+    <img
+        class="imagen-portada"
+        src="portada-virgen.png"
+        alt="Primer plano de la Virgen María"
+    >
 
+    <div class="sombra"></div>
 
-    <!-- =========================
-         IMAGEN 1
-    ========================= -->
+    <div class="contenido-portada">
 
-    <div class="slide activa">
+        <h1>SEMANA SANTA DE JEREZ</h1>
 
-        <img
-            src="https://s1.abcstatics.com/abc/www/multimedia/sevilla/2024/06/06/lanzada-de-jerez-U65824505088nZV-1200x630%40diario_abc.jpg"
-            alt="Semana Santa de Jerez">
+        <p class="frase">
+            «Hay momentos que pasan… y sentimientos
+            que permanecen para siempre»
+        </p>
 
-    </div>
-
-
-    <!-- =========================
-         IMAGEN 2
-    ========================= -->
-
-    <div class="slide">
-
-        <img
-            src="https://static.grupojoly.com/clip/5d24e317-06f7-4d5a-b0ad-1845cccd8844_source-aspect-ratio_1600w_0.jpg"
-            alt="Semana Santa de Jerez">
+        <a href="#bienvenida" class="boton">
+            ENTRAR Y SENTIR JEREZ
+        </a>
 
     </div>
 
+</section>
 
-    <!-- =========================
-         IMAGEN 3
-    ========================= -->
+<section class="bienvenida" id="bienvenida">
 
-    <div class="slide">
+    <h2>JEREZ, TIERRA DE DEVOCIÓN</h2>
 
-        <img
-            src="https://www.uniondehermandades.com/wp-content/uploads/2018/11/1-1.jpg"
-            alt="Semana Santa de Jerez">
+    <p>
+        Hay imágenes que no necesitan palabras.
+        Miradas que nos acompañan toda la vida.
+        Momentos que permanecen en nuestra memoria
+        mucho después de que termine la procesión.
+    </p>
 
+    <p>
+        Esta página nace para recordar, contemplar
+        y sentir nuestra Semana Santa.
+        Para detenernos ante cada imagen y dejar
+        que los recuerdos hablen por sí solos.
+    </p>
+
+    <p>
+        Porque la Semana Santa no solamente se ve.
+        También se lleva dentro.
+    </p>
+
+    <div class="firma">
+        Una mirada al corazón de Jerez
     </div>
 
-
-    <!-- =========================
-         CONTENIDO
-    ========================= -->
-
-    <div class="contenido">
-
-
-        <h1>
-            SEMANA SANTA DE JEREZ
-        </h1>
-
-
-        <div class="subtitulo">
-            Fe · tradición · silencio · emoción
-        </div>
-
-
-        <nav class="menu">
-
-
-            <!-- HERMANDADES -->
-
-            <a href="hermandades.html">
-                HERMANDADES
-            </a>
-
-
-            <!-- MADRUGÁ -->
-
-            <a href="madruga.html">
-                MADRUGÁ
-            </a>
-
-
-            <!-- SEMANA SANTA -->
-
-            <a href="semana-santa.html">
-                SEMANA SANTA
-            </a>
-
-
-            <!-- DEVOCIONES -->
-
-            <a href="devociones.html">
-                DEVOCIONES
-            </a>
-
-
-            <!-- ROSTROS -->
-
-            <a href="rostros.html">
-                ROSTROS
-            </a>
-
-
-            <!-- GALERÍA -->
-
-            <a href="galeria.html">
-                GALERÍA
-            </a>
-
-
-        </nav>
-
-
-    </div>
-
-
-</div>
-
-
-<!-- =========================
-     BOTÓN MÚSICA
-========================= -->
-
-<button
-    class="musica"
-    id="botonMusica">
-
-    ♪
-
-</button>
-
-
-<!-- =========================
-     YOUTUBE
-========================= -->
-
-<iframe
-    id="youtube"
-    class="youtube"
-    src="https://www.youtube.com/embed/bsMXoziO0BE?start=0&enablejsapi=1&playsinline=1&controls=0&loop=1&playlist=bsMXoziO0BE"
-    allow="autoplay">
-</iframe>
-
-
-<script>
-
-
-/* =========================
-   CAMBIO AUTOMÁTICO DE PORTADA
-========================= */
-
-const slides = document.querySelectorAll(".slide");
-
-let indiceSlide = 0;
-
-
-setInterval(function(){
-
-    slides[indiceSlide].classList.remove("activa");
-
-    indiceSlide++;
-
-    if(indiceSlide >= slides.length){
-        indiceSlide = 0;
-    }
-
-    slides[indiceSlide].classList.add("activa");
-
-},6000);
-
-
-/* =========================
-   MÚSICA
-========================= */
-
-const boton = document.getElementById("botonMusica");
-
-const youtube = document.getElementById("youtube");
-
-let sonando = false;
-
-
-boton.addEventListener("click", function(){
-
-    if(!sonando){
-
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"playVideo","args":""}',
-            "*"
-        );
-
-        boton.textContent = "Ⅱ";
-
-        sonando = true;
-
-    }else{
-
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"pauseVideo","args":""}',
-            "*"
-        );
-
-        boton.textContent = "♪";
-
-        sonando = false;
-
-    }
-
-});
-
-
-</script>
-
+</section>
 
 </body>
-
 </html>
+
 
 
 
