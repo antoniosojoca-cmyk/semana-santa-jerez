@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -37,9 +36,10 @@ body {
     justify-content: flex-start;
     text-align: center;
     padding: 12px 18px 45px;
+    overflow: hidden;
 }
 
-/* FOTOGRAFÍA DE LA VIRGEN */
+/* IMAGEN DE LA VIRGEN */
 
 .imagen-portada {
     display: block;
@@ -49,6 +49,21 @@ body {
     object-fit: contain;
     object-position: center top;
     margin: 0 auto 12px;
+
+    /* FUNDIDO DE LA FOTOGRAFÍA CON EL NEGRO */
+    -webkit-mask-image: radial-gradient(
+        ellipse 72% 88% at 50% 47%,
+        #000 55%,
+        rgba(0,0,0,0.95) 65%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 72% 88% at 50% 47%,
+        #000 55%,
+        rgba(0,0,0,0.95) 65%,
+        transparent 100%
+    );
 }
 
 /* TÍTULO */
@@ -208,6 +223,8 @@ h1 {
 
 </body>
 </html>
+
+
 
 
 
