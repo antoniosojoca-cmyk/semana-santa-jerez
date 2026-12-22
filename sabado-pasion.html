@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -43,7 +44,7 @@ header p {
     font-size: 17px;
 }
 
-/* SECCIONES DE TITULARES */
+/* PRESENTACIÓN */
 
 .contenedor {
     width: 100%;
@@ -51,6 +52,32 @@ header p {
     margin: auto;
     padding: 15px 25px 65px;
 }
+
+.presentacion {
+    position: relative;
+    min-height: 580px;
+}
+
+.hermandad {
+    display: none;
+    width: 100%;
+    animation: aparecer 1s ease;
+}
+
+.hermandad.activa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* DOS TITULARES */
 
 .dos-titulares {
     display: grid;
@@ -91,11 +118,7 @@ header p {
     margin: 0 auto;
 }
 
-/* TITULAR INDIVIDUAL */
-
-.un-titular {
-    margin-top: 100px;
-}
+/* UN SOLO TITULAR */
 
 .un-titular img {
     width: 100%;
@@ -125,39 +148,105 @@ header p {
     margin: auto;
 }
 
-/* MÚSICA EN VÍDEO */
+/* CONTROLES */
+
+.controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.flecha {
+    background: transparent;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.flecha:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+.indicadores {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.punto {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid #d4b574;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.punto.activo {
+    background: #d4b574;
+}
+
+/* MÚSICA OCULTA */
 
 .musica {
-    padding: 75px 20px 90px;
+    padding: 55px 20px 65px;
     text-align: center;
     background: #050505;
 }
 
 .musica h2 {
     color: #d4b574;
-    font-size: 27px;
+    font-size: 25px;
     font-weight: normal;
     letter-spacing: 3px;
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
 .musica p {
     color: #c9c0b2;
     font-style: italic;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+    line-height: 1.7;
 }
 
-.video {
-    width: 100%;
-    max-width: 850px;
-    aspect-ratio: 16 / 9;
-    margin: auto;
+.boton-musica {
+    display: inline-block;
+    background: transparent;
+    color: #d4b574;
+    border: 1px solid #d4b574;
+    padding: 13px 25px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.video iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
+.boton-musica:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+/* REPRODUCTOR FUERA DE LA VISTA */
+
+.reproductor-oculto {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: -100px;
+    top: -100px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
 }
 
 /* VOLVER */
@@ -201,7 +290,7 @@ header p {
 
     .dos-titulares {
         grid-template-columns: 1fr;
-        gap: 55px;
+        gap: 45px;
     }
 
     .titular img {
@@ -209,12 +298,21 @@ header p {
         max-height: 620px;
     }
 
-    .un-titular {
-        margin-top: 75px;
+    .un-titular img {
+        max-height: 620px;
+    }
+
+    .presentacion {
+        min-height: 0;
+    }
+
+    .controles {
+        margin-top: 30px;
+        gap: 25px;
     }
 
     .musica {
-        padding-top: 55px;
+        padding-top: 45px;
     }
 }
 </style>
@@ -229,61 +327,92 @@ header p {
 
 <main class="contenedor">
 
-    <!-- LA ENTREGA: SEÑOR Y VIRGEN -->
+    <div class="presentacion">
 
-    <section class="dos-titulares">
+        <!-- PRIMERA HERMANDAD: LA ENTREGA -->
 
-        <article class="titular">
-            <img
-                src="image_81b1eead.jpg"
-                alt="Nuestro Señor Jesús Nazareno en su Entrega"
-            >
+        <section class="hermandad activa" aria-label="Hermandad de la Entrega">
 
-            <h2>NUESTRO SEÑOR JESÚS NAZARENO EN SU ENTREGA</h2>
+            <div class="dos-titulares">
 
-            <p class="frase">
-                «En el camino hacia la cruz, su entrega nos enseña
-                que el amor verdadero no conoce límites».
-            </p>
-        </article>
+                <article class="titular">
+                    <img
+                        src="image_81b1eead.jpg"
+                        alt="Nuestro Señor Jesús Nazareno en su Entrega"
+                    >
 
-        <article class="titular">
-            <img
-                src="image_7dc79ea1.jpg"
-                alt="María Santísima Reina de los Ángeles"
-            >
+                    <h2>NUESTRO SEÑOR JESÚS NAZARENO EN SU ENTREGA</h2>
 
-            <h2>MARÍA SANTÍSIMA REINA DE LOS ÁNGELES</h2>
+                    <p class="frase">
+                        «En el camino hacia la cruz, su entrega nos enseña
+                        que el amor verdadero no conoce límites».
+                    </p>
+                </article>
 
-            <p class="frase">
-                «En su mirada encontramos la ternura,
-                la esperanza y el consuelo de una Madre».
-            </p>
-        </article>
+                <article class="titular">
+                    <img
+                        src="image_7dc79ea1.jpg"
+                        alt="María Santísima Reina de los Ángeles"
+                    >
 
-    </section>
+                    <h2>MARÍA SANTÍSIMA REINA DE LOS ÁNGELES</h2>
 
-    <!-- HUMILDAD: UN SOLO TITULAR -->
+                    <p class="frase">
+                        «En su mirada encontramos la ternura,
+                        la esperanza y el consuelo de una Madre».
+                    </p>
+                </article>
 
-    <section class="un-titular">
+            </div>
 
-        <img
-            src="image_f21fa7f4.jpg"
-            alt="Nuestro Señor de la Humildad"
-        >
+        </section>
 
-        <h2>NUESTRO SEÑOR DE LA HUMILDAD</h2>
+        <!-- SEGUNDA HERMANDAD: LA HUMILDAD -->
 
-        <p class="frase">
-            «La verdadera grandeza no está en el poder,
-            sino en la humildad con la que se acepta el camino».
-        </p>
+        <section class="hermandad" aria-label="Hermandad de la Humildad">
 
-    </section>
+            <div class="un-titular">
+
+                <img
+                    src="image_f21fa7f4.jpg"
+                    alt="Nuestro Señor de la Humildad"
+                >
+
+                <h2>NUESTRO SEÑOR DE LA HUMILDAD</h2>
+
+                <p class="frase">
+                    «La verdadera grandeza no está en el poder,
+                    sino en la humildad con la que se acepta el camino».
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- FLECHAS Y PUNTOS -->
+
+    <div class="controles">
+
+        <button class="flecha" id="anterior" aria-label="Hermandad anterior">
+            &#8249;
+        </button>
+
+        <div class="indicadores">
+            <button class="punto activo" data-indice="0" aria-label="Ver la Entrega"></button>
+            <button class="punto" data-indice="1" aria-label="Ver la Humildad"></button>
+        </div>
+
+        <button class="flecha" id="siguiente" aria-label="Hermandad siguiente">
+            &#8250;
+        </button>
+
+    </div>
 
 </main>
 
-<!-- VÍDEO MUSICAL VISIBLE -->
+<!-- MÚSICA -->
 
 <section class="musica">
 
@@ -293,13 +422,16 @@ header p {
         Una marcha para acompañar este comienzo de nuestra Semana Santa.
     </p>
 
-    <div class="video">
+    <button class="boton-musica" id="botonMusica">
+        ♫ ESCUCHAR MÚSICA
+    </button>
+
+    <div class="reproductor-oculto">
         <iframe
-            src="https://www.youtube-nocookie.com/embed/MVulzLpP9n8"
-            title="Marcha del Sábado de Pasión"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
+            id="reproductor"
+            src="https://www.youtube-nocookie.com/embed/MVulzLpP9n8?enablejsapi=1"
+            title="Música del Sábado de Pasión"
+            allow="autoplay; encrypted-media">
         </iframe>
     </div>
 
@@ -309,5 +441,124 @@ header p {
     <a href="index.html">← VOLVER A LA PORTADA</a>
 </div>
 
+<script>
+/* CAMBIO AUTOMÁTICO DE HERMANDADES */
+
+const hermandades = document.querySelectorAll(".hermandad");
+const puntos = document.querySelectorAll(".punto");
+
+let indiceActual = 0;
+let temporizador;
+
+function mostrarHermandad(indice) {
+
+    hermandades[indiceActual].classList.remove("activa");
+    puntos[indiceActual].classList.remove("activo");
+
+    indiceActual = (indice + hermandades.length) % hermandades.length;
+
+    hermandades[indiceActual].classList.add("activa");
+    puntos[indiceActual].classList.add("activo");
+
+    iniciarTemporizador();
+}
+
+function iniciarTemporizador() {
+    clearInterval(temporizador);
+
+    temporizador = setInterval(function() {
+        mostrarHermandad(indiceActual + 1);
+    }, 10000);
+}
+
+document.getElementById("anterior").addEventListener("click", function() {
+    mostrarHermandad(indiceActual - 1);
+});
+
+document.getElementById("siguiente").addEventListener("click", function() {
+    mostrarHermandad(indiceActual + 1);
+});
+
+puntos.forEach(function(punto) {
+    punto.addEventListener("click", function() {
+        mostrarHermandad(Number(this.dataset.indice));
+    });
+});
+
+iniciarTemporizador();
+
+
+/* CONTROL DE LA MÚSICA DE YOUTUBE */
+
+const botonMusica = document.getElementById("botonMusica");
+const reproductor = document.getElementById("reproductor");
+
+let musicaIniciada = false;
+let musicaCargando = false;
+
+function cargarApiYouTube() {
+    if (window.YT && window.YT.Player) {
+        crearReproductor();
+        return;
+    }
+
+    if (musicaCargando) return;
+    musicaCargando = true;
+
+    const etiqueta = document.createElement("script");
+    etiqueta.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(etiqueta);
+
+    window.onYouTubeIframeAPIReady = function() {
+        crearReproductor();
+    };
+}
+
+let reproductorYT;
+
+function crearReproductor() {
+    if (reproductorYT) return;
+
+    reproductorYT = new YT.Player("reproductor", {
+        events: {
+            onReady: function() {
+                reproductorYT.playVideo();
+                musicaIniciada = true;
+                botonMusica.textContent = "Ⅱ PAUSAR MÚSICA";
+            },
+            onStateChange: function(event) {
+                if (event.data === YT.PlayerState.PLAYING) {
+                    musicaIniciada = true;
+                    botonMusica.textContent = "Ⅱ PAUSAR MÚSICA";
+                }
+
+                if (event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED) {
+                    musicaIniciada = false;
+                    botonMusica.textContent = "♫ ESCUCHAR MÚSICA";
+                }
+            }
+        }
+    });
+}
+
+botonMusica.addEventListener("click", function() {
+
+    if (!reproductorYT) {
+        botonMusica.textContent = "CARGANDO MÚSICA...";
+        cargarApiYouTube();
+        return;
+    }
+
+    if (musicaIniciada) {
+        reproductorYT.pauseVideo();
+    } else {
+        reproductorYT.playVideo();
+    }
+
+});
+</script>
+
 </body>
 </html>
+
