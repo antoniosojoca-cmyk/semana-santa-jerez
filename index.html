@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,66 +25,55 @@ body {
     font-family: Georgia, serif;
 }
 
+/* PORTADA */
+
 .portada {
-    position: relative;
     min-height: 100vh;
     min-height: 100svh;
     background: #000;
     display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    overflow: hidden;
-    isolation: isolate;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    padding: 12px 18px 45px;
 }
+
+/* FOTOGRAFÍA DE LA VIRGEN */
 
 .imagen-portada {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    display: block;
+    width: auto;
+    height: min(72vh, 720px);
+    max-width: 94vw;
     object-fit: contain;
-    object-position: center center;
-    z-index: -2;
+    object-position: center top;
+    margin: 0 auto 12px;
 }
 
-.sombra {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-        to bottom,
-        transparent 45%,
-        rgba(0,0,0,0.12) 60%,
-        rgba(0,0,0,0.88) 83%,
-        #000 100%
-    );
-}
-
-.contenido-portada {
-    width: 100%;
-    text-align: center;
-    padding: 40px 20px 55px;
-    position: relative;
-}
+/* TÍTULO */
 
 h1 {
     color: #d4b574;
-    font-size: clamp(30px, 5vw, 58px);
+    font-size: clamp(27px, 4.5vw, 52px);
     font-weight: normal;
-    letter-spacing: 5px;
-    text-shadow: 0 2px 15px #000;
-    margin-bottom: 18px;
+    letter-spacing: 4px;
+    margin: 8px 0 17px;
+    text-shadow: 0 2px 12px #000;
 }
+
+/* FRASE */
 
 .frase {
     color: #e8e0d1;
-    font-size: clamp(16px, 2vw, 21px);
+    font-size: clamp(15px, 2vw, 20px);
     font-style: italic;
     line-height: 1.7;
     max-width: 720px;
-    margin: 0 auto 30px;
-    text-shadow: 0 2px 12px #000;
+    margin: 0 auto 28px;
 }
+
+/* BOTÓN */
 
 .boton {
     display: inline-block;
@@ -100,6 +90,8 @@ h1 {
     background: #d4b574;
     color: #000;
 }
+
+/* BIENVENIDA */
 
 .bienvenida {
     min-height: 75vh;
@@ -135,21 +127,28 @@ h1 {
     letter-spacing: 2px;
 }
 
+/* MÓVILES */
+
 @media (max-width: 600px) {
-    .contenido-portada {
+    .portada {
+        padding-top: 8px;
         padding-bottom: 35px;
     }
 
+    .imagen-portada {
+        height: auto;
+        width: auto;
+        max-width: 94vw;
+        max-height: 62vh;
+    }
+
     h1 {
-        letter-spacing: 3px;
+        letter-spacing: 2px;
+        line-height: 1.35;
     }
 
     .frase {
         max-width: 340px;
-    }
-
-    .imagen-portada {
-        object-position: center center;
     }
 }
 </style>
@@ -159,29 +158,22 @@ h1 {
 
 <section class="portada">
 
- 
     <img
-    class="imagen-portada"
-    src="image_c9438231.jpg"
-    alt="Primer plano de la Virgen María"
->
+        class="imagen-portada"
+        src="image_c9438231.jpg"
+        alt="María Santísima de la Concepción Coronada"
+    >
 
-    <div class="sombra"></div>
+    <h1>SEMANA SANTA DE JEREZ</h1>
 
-    <div class="contenido-portada">
+    <p class="frase">
+        «Hay momentos que pasan… y sentimientos
+        que permanecen para siempre»
+    </p>
 
-        <h1>SEMANA SANTA DE JEREZ</h1>
-
-        <p class="frase">
-            «Hay momentos que pasan… y sentimientos
-            que permanecen para siempre»
-        </p>
-
-        <a href="#bienvenida" class="boton">
-            ENTRAR Y SENTIR JEREZ
-        </a>
-
-    </div>
+    <a href="#bienvenida" class="boton">
+        ENTRAR Y SENTIR JEREZ
+    </a>
 
 </section>
 
