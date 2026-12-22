@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sábado de Pasión | Semana Santa de Jerez</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #000;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
+}
+
+header {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+header h1 {
+    color: #d4b574;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: normal;
+    letter-spacing: 5px;
+}
+
+header p {
+    color: #c9c0b2;
+    font-style: italic;
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+/* SECCIONES DE TITULARES */
+
+.contenedor {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 15px 25px 65px;
+}
+
+.dos-titulares {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.titular {
+    text-align: center;
+    min-width: 0;
+}
+
+.titular img {
+    display: block;
+    width: 100%;
+    height: 620px;
+    object-fit: contain;
+    object-position: center;
+    background: #000;
+}
+
+.titular h2 {
+    color: #d4b574;
+    font-size: clamp(18px, 2.2vw, 25px);
+    font-weight: normal;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin: 22px 0 12px;
+}
+
+.titular .frase {
+    color: #e8e0d1;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* TITULAR INDIVIDUAL */
+
+.un-titular {
+    margin-top: 100px;
+}
+
+.un-titular img {
+    width: 100%;
+    max-height: 780px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+
+.un-titular h2 {
+    color: #d4b574;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 28px 0 14px;
+}
+
+.un-titular .frase {
+    color: #e8e0d1;
+    text-align: center;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* MÚSICA EN VÍDEO */
+
+.musica {
+    padding: 75px 20px 90px;
+    text-align: center;
+    background: #050505;
+}
+
+.musica h2 {
+    color: #d4b574;
+    font-size: 27px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.musica p {
+    color: #c9c0b2;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.video {
+    width: 100%;
+    max-width: 850px;
+    aspect-ratio: 16 / 9;
+    margin: auto;
+}
+
+.video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* VOLVER */
+
+.volver {
+    text-align: center;
+    padding: 35px 20px 55px;
+}
+
+.volver a {
+    display: inline-block;
+    color: #d4b574;
+    border: 1px solid #d4b574;
+    padding: 13px 25px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.volver a:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+/* MÓVILES */
+
+@media (max-width: 700px) {
+    header {
+        padding-top: 40px;
+    }
+
+    header h1 {
+        letter-spacing: 3px;
+    }
+
+    .contenedor {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .dos-titulares {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .titular img {
+        height: auto;
+        max-height: 620px;
+    }
+
+    .un-titular {
+        margin-top: 75px;
+    }
+
+    .musica {
+        padding-top: 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SÁBADO DE PASIÓN</h1>
+    <p>La fe comienza a recorrer las calles de Jerez</p>
+</header>
+
+<main class="contenedor">
+
+    <!-- LA ENTREGA: SEÑOR Y VIRGEN -->
+
+    <section class="dos-titulares">
+
+        <article class="titular">
+            <img
+                src="image_81b1eead.jpg"
+                alt="Nuestro Señor Jesús Nazareno en su Entrega"
+            >
+
+            <h2>NUESTRO SEÑOR JESÚS NAZARENO EN SU ENTREGA</h2>
+
+            <p class="frase">
+                «En el camino hacia la cruz, su entrega nos enseña
+                que el amor verdadero no conoce límites».
+            </p>
+        </article>
+
+        <article class="titular">
+            <img
+                src="image_7dc79ea1.jpg"
+                alt="María Santísima Reina de los Ángeles"
+            >
+
+            <h2>MARÍA SANTÍSIMA REINA DE LOS ÁNGELES</h2>
+
+            <p class="frase">
+                «En su mirada encontramos la ternura,
+                la esperanza y el consuelo de una Madre».
+            </p>
+        </article>
+
+    </section>
+
+    <!-- HUMILDAD: UN SOLO TITULAR -->
+
+    <section class="un-titular">
+
+        <img
+            src="image_f21fa7f4.jpg"
+            alt="Nuestro Señor de la Humildad"
+        >
+
+        <h2>NUESTRO SEÑOR DE LA HUMILDAD</h2>
+
+        <p class="frase">
+            «La verdadera grandeza no está en el poder,
+            sino en la humildad con la que se acepta el camino».
+        </p>
+
+    </section>
+
+</main>
+
+<!-- VÍDEO MUSICAL VISIBLE -->
+
+<section class="musica">
+
+    <h2>LA MÚSICA DE NUESTRA PASIÓN</h2>
+
+    <p>
+        Una marcha para acompañar este comienzo de nuestra Semana Santa.
+    </p>
+
+    <div class="video">
+        <iframe
+            src="https://www.youtube-nocookie.com/embed/MVulzLpP9n8"
+            title="Marcha del Sábado de Pasión"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</section>
+
+<div class="volver">
+    <a href="index.html">← VOLVER A LA PORTADA</a>
+</div>
+
+</body>
+</html>
