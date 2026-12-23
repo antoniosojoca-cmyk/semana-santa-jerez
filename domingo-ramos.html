@@ -1,398 +1,687 @@
-```html
+
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Domingo de Ramos — Galería</title>
+<title>Domingo de Ramos | Semana Santa de Jerez</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html,body{
-    margin:0;
-    padding:0;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    background:#080808;
-    font-family:Georgia,"Times New Roman",serif;
+html {
+    scroll-behavior: smooth;
 }
 
-.escenario{
-    position:relative;
-    width:100vw;
-    height:100vh;
-    background:#080808;
+body {
+    background: #000;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
 }
 
-.marco{
-    position:absolute;
-    top:50%;
-    left:50%;
-
-    transform:translate(-50%,-50%);
-
-    width:92vw;
-    max-width:1500px;
-    height:86vh;
-
-    border:1px solid #9b7a3c;
-
-    background:#000;
-
-    overflow:hidden;
-
-    box-shadow:
-        0 0 35px rgba(0,0,0,.8),
-        0 0 2px rgba(201,163,91,.4);
+header {
+    text-align: center;
+    padding: 55px 20px 35px;
 }
 
-
-/* IMÁGENES */
-
-.foto{
-    position:absolute;
-
-    inset:0;
-
-    width:100%;
-    height:100%;
-
-    object-fit:contain;
-
-    opacity:0;
-
-    animation:mostrar 36s infinite;
+header h1 {
+    color: #d4b574;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: normal;
+    letter-spacing: 5px;
 }
 
-
-/* SEIS IMÁGENES */
-
-.foto:nth-of-type(1){
-    animation-delay:0s;
+header p {
+    color: #c9c0b2;
+    font-style: italic;
+    margin-top: 18px;
+    font-size: 17px;
 }
 
-.foto:nth-of-type(2){
-    animation-delay:6s;
+/* PRESENTACIÓN */
+
+.contenedor {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 15px 25px 65px;
 }
 
-.foto:nth-of-type(3){
-    animation-delay:12s;
+.presentacion {
+    position: relative;
 }
 
-.foto:nth-of-type(4){
-    animation-delay:18s;
+.hermandad {
+    display: none;
+    width: 100%;
+    animation: aparecer 1s ease;
 }
 
-.foto:nth-of-type(5){
-    animation-delay:24s;
+.hermandad.activa {
+    display: block;
 }
 
-.foto:nth-of-type(6){
-    animation-delay:30s;
+@keyframes aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
+/* DOS TITULARES */
 
-/* TRANSICIÓN */
-
-@keyframes mostrar{
-
-    0%{
-        opacity:0;
-    }
-
-    5%{
-        opacity:1;
-    }
-
-    16%{
-        opacity:1;
-    }
-
-    21%{
-        opacity:0;
-    }
-
-    100%{
-        opacity:0;
-    }
-
+.dos-titulares {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
 }
 
-
-/* TÍTULO */
-
-.titulo{
-    position:absolute;
-
-    top:20px;
-    left:0;
-    right:0;
-
-    text-align:center;
-
-    color:#e8dcc5;
-
-    font-size:28px;
-
-    letter-spacing:5px;
-
-    text-shadow:0 2px 8px #000;
-
-    z-index:20;
-
-    pointer-events:none;
+.titular {
+    text-align: center;
+    min-width: 0;
 }
 
-
-/* BOTÓN MÚSICA */
-
-.musica{
-    position:fixed;
-
-    right:25px;
-    bottom:25px;
-
-    width:52px;
-    height:52px;
-
-    border-radius:50%;
-
-    border:1px solid #c9a35b;
-
-    background:#111;
-
-    color:#c9a35b;
-
-    font-size:23px;
-
-    cursor:pointer;
-
-    z-index:9999;
-
-    box-shadow:0 0 12px rgba(201,163,91,.25);
+.titular img {
+    display: block;
+    width: 100%;
+    height: 620px;
+    object-fit: contain;
+    object-position: center;
+    background: #000;
 }
 
-.musica:hover{
-    background:#c9a35b;
-    color:#080808;
+.titular h2 {
+    color: #d4b574;
+    font-size: clamp(18px, 2.2vw, 25px);
+    font-weight: normal;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin: 22px 0 12px;
 }
 
-
-/* YOUTUBE OCULTO */
-
-.youtube{
-    position:fixed;
-
-    width:1px;
-    height:1px;
-
-    opacity:0;
-
-    pointer-events:none;
-
-    left:-10px;
-    top:-10px;
+.titular .frase {
+    color: #e8e0d1;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto;
 }
 
+/* UN SOLO TITULAR */
+
+.un-titular img {
+    width: 100%;
+    max-height: 780px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+
+.un-titular h2 {
+    color: #d4b574;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 28px 0 14px;
+}
+
+.un-titular .frase {
+    color: #e8e0d1;
+    text-align: center;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* CONTROLES */
+
+.controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.flecha {
+    background: transparent;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.flecha:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+.indicadores {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.punto {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid #d4b574;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.punto.activo {
+    background: #d4b574;
+}
+
+/* MÚSICA */
+
+.musica {
+    padding: 55px 20px 65px;
+    text-align: center;
+    background: #050505;
+}
+
+.musica h2 {
+    color: #d4b574;
+    font-size: 25px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.musica p {
+    color: #c9c0b2;
+    font-style: italic;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.boton-musica {
+    display: inline-block;
+    background: transparent;
+    color: #d4b574;
+    border: 1px solid #d4b574;
+    padding: 13px 25px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-musica:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+.reproductor-oculto {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: -100px;
+    top: -100px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
 
 /* VOLVER */
 
-.volver{
-    position:fixed;
-
-    left:25px;
-    bottom:28px;
-
-    color:#c9a35b;
-
-    text-decoration:none;
-
-    font-size:16px;
-
-    letter-spacing:2px;
-
-    z-index:9999;
-
-    text-shadow:0 2px 5px #000;
-
-    transition:color .3s ease;
+.volver {
+    text-align: center;
+    padding: 35px 20px 55px;
 }
 
-.volver:hover{
-    color:#e8dcc5;
+.volver a {
+    display: inline-block;
+    color: #d4b574;
+    border: 1px solid #d4b574;
+    padding: 13px 25px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 13px;
+    transition: 0.3s;
 }
 
-
-/* MÓVIL */
-
-@media(max-width:800px){
-
-    .marco{
-        width:94vw;
-        height:82vh;
-    }
-
-    .titulo{
-        font-size:21px;
-        letter-spacing:3px;
-        top:14px;
-    }
-
-    .volver{
-        left:15px;
-        bottom:18px;
-        font-size:14px;
-    }
-
-    .musica{
-        right:15px;
-        bottom:15px;
-    }
-
+.volver a:hover {
+    background: #d4b574;
+    color: #000;
 }
 
+/* MÓVILES */
+
+@media (max-width: 700px) {
+    header {
+        padding-top: 40px;
+    }
+
+    header h1 {
+        letter-spacing: 3px;
+    }
+
+    .contenedor {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .dos-titulares {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .titular img {
+        height: auto;
+        max-height: 620px;
+    }
+
+    .un-titular img {
+        max-height: 620px;
+    }
+
+    .controles {
+        margin-top: 30px;
+        gap: 25px;
+    }
+
+    .musica {
+        padding-top: 45px;
+    }
+}
 </style>
-
 </head>
-
 
 <body>
 
+<header>
+    <h1>DOMINGO DE RAMOS</h1>
+    <p>Jerez abre sus puertas a la Pasión</p>
+</header>
 
-<div class="escenario">
+<main class="contenedor">
 
-    <div class="marco">
+    <div class="presentacion">
 
-        <div class="titulo">
-            DOMINGO DE RAMOS
-        </div>
+        <!-- PRIMERA HERMANDAD: LA BORRIQUITA -->
 
+        <section class="hermandad activa">
 
-        <!-- IMAGEN 1 -->
+            <div class="dos-titulares">
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/3f2e7220-e918-4f66-99e0-1670343404e7_source-aspect-ratio_1600w_0.webp"
-            alt="Domingo de Ramos">
+                <article class="titular">
+                    <img src="image_f9758c91.jpg"
+                         alt="Cristo Rey en su Entrada Triunfal en Jerusalén">
 
+                    <h2>CRISTO REY EN SU ENTRADA TRIUNFAL EN JERUSALÉN</h2>
 
-        <!-- IMAGEN 2 -->
+                    <p class="frase">
+                        «Jerez te recibe con palmas y esperanza,
+                        mientras comienza el camino de nuestra fe».
+                    </p>
+                </article>
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/ea6fa727-9a52-4935-bc5f-3a88e4d7018e_16-9-aspect-ratio_1600w_0.webp"
-            alt="Domingo de Ramos">
+                <article class="titular">
+                    <img src="image_9e149e8e.jpg"
+                         alt="Nuestra Señora de la Estrella Coronada">
 
+                    <h2>NUESTRA SEÑORA DE LA ESTRELLA CORONADA</h2>
 
-        <!-- IMAGEN 3 -->
+                    <p class="frase">
+                        «Como una estrella que guía nuestros pasos,
+                        su mirada ilumina el Domingo de Ramos».
+                    </p>
+                </article>
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/233f558d-131b-4960-8fd0-c8b99e07b21d_16-9-aspect-ratio_1600w_0.webp"
-            alt="Domingo de Ramos">
+            </div>
 
+        </section>
 
-        <!-- IMAGEN 4 -->
+        <!-- SEGUNDA HERMANDAD: EL CONSUELO -->
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/b3951a40-d2e9-4018-8d02-1fe3eda2af56_16-9-aspect-ratio_1600w_0.webp"
-            alt="Domingo de Ramos">
+        <section class="hermandad">
 
+            <div class="dos-titulares">
 
-        <!-- IMAGEN 5 -->
+                <article class="titular">
+                    <img src="image_140905f3.jpg"
+                         alt="Nuestro Padre Jesús del Consuelo">
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/2a7ad0e7-79af-4fb0-87e5-852b6f7deacc_16-9-aspect-ratio_1600w_0.webp"
-            alt="Domingo de Ramos">
+                    <h2>NUESTRO PADRE JESÚS DEL CONSUELO</h2>
 
+                    <p class="frase">
+                        «En su presencia encontramos la paz
+                        que tantas veces necesita nuestro corazón».
+                    </p>
+                </article>
 
-        <!-- IMAGEN 6 -->
+                <article class="titular">
+                    <img src="image_5ab0b104.jpg"
+                         alt="Madre de Dios de la Misericordia">
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/4670328c-fb79-4edd-bd03-e7151586aea5_source-aspect-ratio_1600w_0.webp"
-            alt="Domingo de Ramos">
+                    <h2>MADRE DE DIOS DE LA MISERICORDIA</h2>
+
+                    <p class="frase">
+                        «Su nombre es consuelo y su mirada
+                        una promesa de misericordia».
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- TERCERA HERMANDAD: LAS ANGUSTIAS -->
+
+        <section class="hermandad">
+
+            <div class="un-titular">
+
+                <img src="image_dbfe3751.jpg"
+                     alt="Nuestra Señora de las Angustias">
+
+                <h2>NUESTRA SEÑORA DE LAS ANGUSTIAS</h2>
+
+                <p class="frase">
+                    «En el silencio de su dolor descubrimos
+                    la fuerza infinita del amor de una Madre».
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CUARTA HERMANDAD: LA CORONACIÓN -->
+
+        <section class="hermandad">
+
+            <div class="dos-titulares">
+
+                <article class="titular">
+                    <img src="image_aac25eee.jpg"
+                         alt="Santísimo Cristo de la Coronación">
+
+                    <h2>SANTÍSIMO CRISTO DE LA CORONACIÓN</h2>
+
+                    <p class="frase">
+                        «Ante su sufrimiento, el corazón se detiene
+                        y comprende el precio del amor».
+                    </p>
+                </article>
+
+                <article class="titular">
+                    <img src="image_106c6552.jpg"
+                         alt="María Santísima de la Paz en su Mayor Aflicción">
+
+                    <h2>MARÍA SANTÍSIMA DE LA PAZ EN SU MAYOR AFLICCIÓN</h2>
+
+                    <p class="frase">
+                        «Incluso en la mayor aflicción,
+                        su nombre nos habla de paz y esperanza».
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- QUINTA HERMANDAD: EL PERDÓN -->
+
+        <section class="hermandad">
+
+            <div class="dos-titulares">
+
+                <article class="titular">
+                    <img src="image_503bce59.jpg"
+                         alt="Santísimo Cristo del Perdón">
+
+                    <h2>SANTÍSIMO CRISTO DEL PERDÓN</h2>
+
+                    <p class="frase">
+                        «Su entrega nos recuerda que siempre
+                        hay lugar para el perdón».
+                    </p>
+                </article>
+
+                <article class="titular">
+                    <img src="image_b7080f06.jpg"
+                         alt="Nuestra Señora del Socorro">
+
+                    <h2>NUESTRA SEÑORA DEL SOCORRO</h2>
+
+                    <p class="frase">
+                        «En su mirada encontramos refugio,
+                        amparo y esperanza».
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- SEXTA HERMANDAD: LA PASIÓN -->
+
+        <section class="hermandad">
+
+            <div class="un-titular">
+
+                <img src="image_406bad4c.jpg"
+                     alt="Nuestro Señor de la Pasión">
+
+                <h2>NUESTRO SEÑOR DE LA PASIÓN</h2>
+
+                <p class="frase">
+                    «Su camino hacia la cruz nos invita
+                    a mirar más allá del dolor y descubrir el amor».
+                </p>
+
+            </div>
+
+        </section>
 
     </div>
 
+    <!-- CONTROLES -->
+
+    <div class="controles">
+
+        <button class="flecha" id="anterior" aria-label="Hermandad anterior">
+            &#8249;
+        </button>
+
+        <div class="indicadores">
+            <button class="punto activo" data-indice="0" aria-label="Ver primera hermandad"></button>
+            <button class="punto" data-indice="1" aria-label="Ver segunda hermandad"></button>
+            <button class="punto" data-indice="2" aria-label="Ver tercera hermandad"></button>
+            <button class="punto" data-indice="3" aria-label="Ver cuarta hermandad"></button>
+            <button class="punto" data-indice="4" aria-label="Ver quinta hermandad"></button>
+            <button class="punto" data-indice="5" aria-label="Ver sexta hermandad"></button>
+        </div>
+
+        <button class="flecha" id="siguiente" aria-label="Hermandad siguiente">
+            &#8250;
+        </button>
+
+    </div>
+
+</main>
+
+<!-- MÚSICA -->
+
+<section class="musica">
+
+    <h2>LA MÚSICA DE NUESTRA PASIÓN</h2>
+
+    <p>
+        Una marcha para acompañar el Domingo de Ramos en Jerez.
+    </p>
+
+    <button class="boton-musica" id="botonMusica">
+        ♫ ESCUCHAR MÚSICA
+    </button>
+
+    <div class="reproductor-oculto">
+        <div id="reproductor"></div>
+    </div>
+
+</section>
+
+<div class="volver">
+    <a href="index.html">← VOLVER A LA PORTADA</a>
 </div>
 
-
-<!-- VOLVER A GALERÍA -->
-
-<a href="galeria.html" class="volver">
-    ← GALERÍA
-</a>
-
-
-<!-- BOTÓN DE MÚSICA -->
-
-<button class="musica" id="botonMusica">
-    ♪
-</button>
-
-
-<!-- YOUTUBE -->
-
-<iframe
-    id="youtube"
-    class="youtube"
-    src="https://www.youtube.com/embed/mNitOsh6CVU?start=0&enablejsapi=1&playsinline=1&controls=0&loop=1&playlist=mNitOsh6CVU"
-    allow="autoplay">
-</iframe>
-
-
 <script>
+/* CAMBIO AUTOMÁTICO DE HERMANDADES */
 
-const boton = document.getElementById("botonMusica");
+const hermandades = document.querySelectorAll(".hermandad");
+const puntos = document.querySelectorAll(".punto");
 
-const youtube = document.getElementById("youtube");
+let indiceActual = 0;
+let temporizador;
 
-let sonando = false;
+function mostrarHermandad(indice) {
+
+    hermandades[indiceActual].classList.remove("activa");
+    puntos[indiceActual].classList.remove("activo");
+
+    indiceActual = (indice + hermandades.length) % hermandades.length;
+
+    hermandades[indiceActual].classList.add("activa");
+    puntos[indiceActual].classList.add("activo");
+
+    iniciarTemporizador();
+}
+
+function iniciarTemporizador() {
+    clearInterval(temporizador);
+
+    temporizador = setInterval(function() {
+        mostrarHermandad(indiceActual + 1);
+    }, 10000);
+}
+
+document.getElementById("anterior").addEventListener("click", function() {
+    mostrarHermandad(indiceActual - 1);
+});
+
+document.getElementById("siguiente").addEventListener("click", function() {
+    mostrarHermandad(indiceActual + 1);
+});
+
+puntos.forEach(function(punto) {
+    punto.addEventListener("click", function() {
+        mostrarHermandad(Number(this.dataset.indice));
+    });
+});
+
+iniciarTemporizador();
 
 
-boton.addEventListener("click", function(){
+/* MÚSICA DE YOUTUBE OCULTA */
 
-    if(!sonando){
+const botonMusica = document.getElementById("botonMusica");
 
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"playVideo","args":""}',
-            "*"
-        );
+let reproductorYT = null;
+let musicaIniciada = false;
+let apiSolicitada = false;
 
-        boton.textContent = "Ⅱ";
+function cargarApiYouTube() {
 
-        sonando = true;
+    if (window.YT && window.YT.Player) {
+        crearReproductor();
+        return;
+    }
 
-    }else{
+    if (apiSolicitada) return;
 
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"pauseVideo","args":""}',
-            "*"
-        );
+    apiSolicitada = true;
 
-        boton.textContent = "♪";
+    window.onYouTubeIframeAPIReady = function() {
+        crearReproductor();
+    };
 
-        sonando = false;
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(script);
+}
 
+function crearReproductor() {
+
+    if (reproductorYT) return;
+
+    reproductorYT = new YT.Player("reproductor", {
+
+        width: "1",
+        height: "1",
+
+        videoId: "q21mZB8tgOY",
+
+        playerVars: {
+            autoplay: 1,
+            controls: 0,
+            playsinline: 1,
+            rel: 0
+        },
+
+        events: {
+
+            onReady: function(event) {
+                event.target.playVideo();
+            },
+
+            onStateChange: function(event) {
+
+                if (event.data === YT.PlayerState.PLAYING) {
+                    musicaIniciada = true;
+                    botonMusica.textContent = "Ⅱ PAUSAR MÚSICA";
+                }
+
+                if (event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED) {
+
+                    musicaIniciada = false;
+                    botonMusica.textContent = "♫ ESCUCHAR MÚSICA";
+                }
+            }
+        }
+    });
+}
+
+botonMusica.addEventListener("click", function() {
+
+    if (!reproductorYT) {
+        botonMusica.textContent = "CARGANDO MÚSICA...";
+        cargarApiYouTube();
+        return;
+    }
+
+    if (musicaIniciada) {
+        reproductorYT.pauseVideo();
+    } else {
+        reproductorYT.playVideo();
     }
 
 });
-
 </script>
 
-
 </body>
-
 </html>
-```
+
+
+
+
+
