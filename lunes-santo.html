@@ -1,398 +1,712 @@
-```html
+
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Lunes Santo — Galería</title>
+<title>Lunes Santo | Semana Santa de Jerez</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html,body{
-    margin:0;
-    padding:0;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    background:#080808;
-    font-family:Georgia,"Times New Roman",serif;
+body {
+    background: #000;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
+    min-height: 100vh;
 }
 
-.escenario{
-    position:relative;
-    width:100vw;
-    height:100vh;
-    background:#080808;
+header {
+    text-align: center;
+    padding: 55px 20px 35px;
 }
 
-.marco{
-    position:absolute;
-    top:50%;
-    left:50%;
-
-    transform:translate(-50%,-50%);
-
-    width:92vw;
-    max-width:1500px;
-    height:86vh;
-
-    border:1px solid #9b7a3c;
-    background:#000;
-
-    overflow:hidden;
-
-    box-shadow:
-        0 0 35px rgba(0,0,0,.8),
-        0 0 2px rgba(201,163,91,.4);
+h1 {
+    color: #d4b574;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: normal;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
 }
 
-
-/* IMÁGENES */
-
-.foto{
-    position:absolute;
-    inset:0;
-
-    width:100%;
-    height:100%;
-
-    object-fit:contain;
-
-    opacity:0;
-
-    animation:mostrar 36s infinite;
+.subtitulo {
+    color: #e8e0d1;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.7;
 }
 
-
-/* SEIS IMÁGENES */
-
-.foto:nth-of-type(1){
-    animation-delay:0s;
+.separador {
+    width: 100px;
+    height: 1px;
+    background: #d4b574;
+    margin: 28px auto;
 }
 
-.foto:nth-of-type(2){
-    animation-delay:6s;
+/* PRESENTACIÓN DE LAS IMÁGENES */
+
+.contenedor {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 10px 25px 35px;
 }
 
-.foto:nth-of-type(3){
-    animation-delay:12s;
+.slide {
+    display: none;
+    animation: aparecer 1s ease;
 }
 
-.foto:nth-of-type(4){
-    animation-delay:18s;
+.slide.activo {
+    display: block;
 }
 
-.foto:nth-of-type(5){
-    animation-delay:24s;
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
-.foto:nth-of-type(6){
-    animation-delay:30s;
+/* DOS TITULARES */
+
+.pareja {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px;
+    align-items: start;
 }
 
+.titular {
+    text-align: center;
+    min-width: 0;
+}
 
-/* TRANSICIÓN */
+.titular img {
+    display: block;
+    width: 100%;
+    height: 520px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto 22px;
+}
 
-@keyframes mostrar{
+.titular h2 {
+    color: #d4b574;
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: normal;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
 
-    0%{
-        opacity:0;
+.titular p {
+    color: #e8e0d1;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* TITULAR INDIVIDUAL */
+
+.individual {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.individual img {
+    display: block;
+    width: 100%;
+    height: 590px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto 25px;
+}
+
+.individual h2 {
+    color: #d4b574;
+    font-size: clamp(21px, 3vw, 28px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.individual p {
+    color: #e8e0d1;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.9;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* NAVEGACIÓN */
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin: 45px auto 20px;
+}
+
+.flecha {
+    background: transparent;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    width: 45px;
+    height: 45px;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.flecha:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid #d4b574;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.punto.activo {
+    background: #d4b574;
+}
+
+.contador {
+    text-align: center;
+    color: #b9aa8e;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+/* MÚSICA */
+
+.musica {
+    text-align: center;
+    padding: 20px 15px 55px;
+}
+
+.boton-musica {
+    background: transparent;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    padding: 13px 25px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-musica:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+.nota-musica {
+    color: #aaa08f;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* REGRESO */
+
+.regreso {
+    text-align: center;
+    padding: 20px 15px 60px;
+}
+
+.regreso a {
+    display: inline-block;
+    color: #d4b574;
+    text-decoration: none;
+    border-top: 1px solid #d4b574;
+    border-bottom: 1px solid #d4b574;
+    padding: 15px 28px;
+    letter-spacing: 2px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.regreso a:hover {
+    color: #fff;
+    letter-spacing: 3px;
+}
+
+/* REPRODUCTOR OCULTO */
+
+#reproductor-musica {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    left: -10000px;
+    top: -10000px;
+}
+
+/* MÓVILES */
+
+@media (max-width: 700px) {
+    header {
+        padding: 40px 18px 25px;
     }
 
-    5%{
-        opacity:1;
+    h1 {
+        letter-spacing: 3px;
     }
 
-    16%{
-        opacity:1;
+    .contenedor {
+        padding: 10px 17px;
     }
 
-    21%{
-        opacity:0;
+    .pareja {
+        grid-template-columns: 1fr;
+        gap: 45px;
     }
 
-    100%{
-        opacity:0;
+    .titular img {
+        height: auto;
+        max-height: 480px;
     }
 
-}
-
-
-/* TÍTULO */
-
-.titulo{
-    position:absolute;
-
-    top:20px;
-    left:0;
-    right:0;
-
-    text-align:center;
-
-    color:#e8dcc5;
-
-    font-size:28px;
-
-    letter-spacing:5px;
-
-    text-shadow:0 2px 8px #000;
-
-    z-index:20;
-
-    pointer-events:none;
-}
-
-
-/* BOTÓN MÚSICA */
-
-.musica{
-    position:fixed;
-
-    right:25px;
-    bottom:25px;
-
-    width:52px;
-    height:52px;
-
-    border-radius:50%;
-
-    border:1px solid #c9a35b;
-
-    background:#111;
-
-    color:#c9a35b;
-
-    font-size:23px;
-
-    cursor:pointer;
-
-    z-index:9999;
-
-    box-shadow:0 0 12px rgba(201,163,91,.25);
-}
-
-.musica:hover{
-    background:#c9a35b;
-    color:#080808;
-}
-
-
-/* YOUTUBE OCULTO */
-
-.youtube{
-    position:fixed;
-
-    width:1px;
-    height:1px;
-
-    opacity:0;
-
-    pointer-events:none;
-
-    left:-10px;
-    top:-10px;
-}
-
-
-/* VOLVER */
-
-.volver{
-    position:fixed;
-
-    left:25px;
-    bottom:28px;
-
-    color:#c9a35b;
-
-    text-decoration:none;
-
-    font-size:16px;
-
-    letter-spacing:2px;
-
-    z-index:9999;
-
-    text-shadow:0 2px 5px #000;
-
-    transition:color .3s ease;
-}
-
-.volver:hover{
-    color:#e8dcc5;
-}
-
-
-/* MÓVIL */
-
-@media(max-width:800px){
-
-    .marco{
-        width:94vw;
-        height:82vh;
+    .individual img {
+        height: auto;
+        max-height: 520px;
     }
 
-    .titulo{
-        font-size:21px;
-        letter-spacing:3px;
-        top:14px;
+    .titular h2 {
+        font-size: 19px;
     }
 
-    .volver{
-        left:15px;
-        bottom:18px;
-        font-size:14px;
+    .titular p,
+    .individual p {
+        font-size: 15px;
     }
 
-    .musica{
-        right:15px;
-        bottom:15px;
+    .navegacion {
+        gap: 18px;
     }
-
 }
-
 </style>
-
 </head>
-
 
 <body>
 
+<header>
 
-<div class="escenario">
+    <h1>LUNES SANTO</h1>
 
-    <div class="marco">
+    <p class="subtitulo">
+        Jerez vuelve a encontrarse con la fe,
+        el silencio y la devoción.
+    </p>
 
-        <div class="titulo">
-            LUNES SANTO
+    <div class="separador"></div>
+
+</header>
+
+<main class="contenedor">
+
+    <!-- 1. SAGRADA CENA -->
+
+    <section class="slide activo">
+
+        <div class="pareja">
+
+            <article class="titular">
+                <img src="image_7712c141.jpg"
+                     alt="Sagrada Cena de Nuestro Señor Jesucristo">
+
+                <h2>SAGRADA CENA DE NUESTRO SEÑOR JESUCRISTO</h2>
+
+                <p>
+                    «En torno a su mesa se reúne el amor,
+                    y en el pan compartido permanece
+                    la promesa de una entrega eterna».
+                </p>
+            </article>
+
+            <article class="titular">
+                <img src="image_851efa58.jpg"
+                     alt="Santa María de la Paz y Concordia">
+
+                <h2>SANTA MARÍA DE LA PAZ Y CONCORDIA</h2>
+
+                <p>
+                    «Su mirada serena nos habla de paz,
+                    de esperanza y de la ternura
+                    que nunca abandona a sus hijos».
+                </p>
+            </article>
+
         </div>
 
+    </section>
 
-        <!-- IMAGEN 1 -->
+    <!-- 2. LA VIGA -->
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/b2ac594c-33b7-4817-81ec-ed3ea869c4bb_source-aspect-ratio_1600w_0.webp"
-            alt="Lunes Santo">
+    <section class="slide">
 
+        <div class="pareja">
 
-        <!-- IMAGEN 2 -->
+            <article class="titular">
+                <img src="image_65182fc8.jpg"
+                     alt="Santísimo Cristo de la Viga">
 
-        <img
-            class="foto"
-            src="https://www.uniondehermandades.com/wp-content/uploads/2018/11/1-15.jpg"
-            alt="Lunes Santo">
+                <h2>SANTÍSIMO CRISTO DE LA VIGA</h2>
 
+                <p>
+                    «Ante la cruz, Jerez guarda silencio.
+                    Su imagen nos invita a mirar
+                    el misterio del sacrificio y del amor».
+                </p>
+            </article>
 
-        <!-- IMAGEN 3 -->
+            <article class="titular">
+                <img src="image_776091a9.jpg"
+                     alt="Nuestra Señora del Socorro">
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/2551b06d-bf8c-49e9-9cb4-9f34a7170f58_source-aspect-ratio_1600w_0.webp"
-            alt="Lunes Santo">
+                <h2>NUESTRA SEÑORA DEL SOCORRO</h2>
 
+                <p>
+                    «Madre del consuelo, su presencia
+                    acompaña nuestros pasos
+                    y alivia las penas del corazón».
+                </p>
+            </article>
 
-        <!-- IMAGEN 4 -->
+        </div>
 
-        <img
-            class="foto"
-            src="https://www.uniondehermandades.com/wp-content/uploads/2018/11/1-13.jpg"
-            alt="Lunes Santo">
+    </section>
 
+    <!-- 3. LA SED Y NUESTRA SEÑORA DEL AMPARO -->
 
-        <!-- IMAGEN 5 -->
+    <section class="slide">
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/32854c52-e061-4b18-8cb8-7343b09549bd_16-9-aspect-ratio_1600w_0.webp"
-            alt="Lunes Santo">
+        <div class="pareja">
 
+            <article class="titular">
+                <img src="image_694349a0.jpg"
+                     alt="Santísimo Cristo de la Sed">
 
-        <!-- IMAGEN 6 -->
+                <h2>SANTÍSIMO CRISTO DE LA SED</h2>
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/6d6146a5-8d58-4af3-a75f-ed794e697f12_16-9-aspect-ratio_1600w_0.webp"
-            alt="Lunes Santo">
+                <p>
+                    «En su cruz contemplamos el dolor
+                    y la sed de un amor infinito
+                    que se entrega por todos».
+                </p>
+            </article>
 
+            <article class="titular">
+                <img src="image_7d05998f.jpg"
+                     alt="Nuestra Señora del Amparo">
+
+                <h2>NUESTRA SEÑORA DEL AMPARO</h2>
+
+                <p>
+                    «Bajo su amparo encontramos refugio,
+                    una mirada de ternura
+                    y la esperanza de una Madre».
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- 4. LA PAZ DE FÁTIMA -->
+
+    <section class="slide">
+
+        <div class="pareja">
+
+            <article class="titular">
+                <img src="image_83d22587.jpg"
+                     alt="Jesús de la Paz en el Desprecio del Pueblo">
+
+                <h2>JESÚS DE LA PAZ EN EL DESPRECIO DEL PUEBLO</h2>
+
+                <p>
+                    «Incluso en el desprecio,
+                    su mirada permanece llena de amor.
+                    Una lección de paciencia y perdón».
+                </p>
+            </article>
+
+            <article class="titular">
+                <img src="image_b75c4e5c.jpg"
+                     alt="María Santísima Refugio de los Pecadores">
+
+                <h2>MARÍA SANTÍSIMA REFUGIO DE LOS PECADORES</h2>
+
+                <p>
+                    «En su corazón siempre hay sitio
+                    para quien busca consuelo,
+                    perdón y un camino de regreso».
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- 5. LA CANDELARIA -->
+
+    <section class="slide">
+
+        <div class="pareja">
+
+            <article class="titular">
+                <img src="image_dad17221.jpg"
+                     alt="Nuestro Padre Jesús de las Misericordias">
+
+                <h2>NUESTRO PADRE JESÚS DE LAS MISERICORDIAS</h2>
+
+                <p>
+                    «Su nombre es una llamada a la compasión,
+                    a la bondad y a la misericordia
+                    que transforma los corazones».
+                </p>
+            </article>
+
+            <article class="titular">
+                <img src="image_d7496b4a.jpg"
+                     alt="María Santísima de la Candelaria">
+
+                <h2>MARÍA SANTÍSIMA DE LA CANDELARIA</h2>
+
+                <p>
+                    «Como una luz en la noche,
+                    su presencia ilumina el camino
+                    de quienes caminan junto a ella».
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- 6. AMOR Y SACRIFICIO -->
+
+    <section class="slide">
+
+        <div class="individual">
+
+            <img src="image_cb2fb6d9.jpg"
+                 alt="Nuestra Señora del Amor y Sacrificio">
+
+            <h2>NUESTRA SEÑORA DEL AMOR Y SACRIFICIO</h2>
+
+            <p>
+                «En su nombre se encuentran dos sentimientos
+                que definen nuestra fe: el amor que se entrega
+                y el sacrificio que nunca pide nada a cambio».
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FLECHAS E INDICADORES -->
+
+<div class="navegacion">
+
+    <button class="flecha" id="anterior" aria-label="Anterior">
+        &#10094;
+    </button>
+
+    <div class="indicadores">
+        <button class="punto activo" aria-label="Escena 1"></button>
+        <button class="punto" aria-label="Escena 2"></button>
+        <button class="punto" aria-label="Escena 3"></button>
+        <button class="punto" aria-label="Escena 4"></button>
+        <button class="punto" aria-label="Escena 5"></button>
+        <button class="punto" aria-label="Escena 6"></button>
     </div>
+
+    <button class="flecha" id="siguiente" aria-label="Siguiente">
+        &#10095;
+    </button>
 
 </div>
 
+<p class="contador" id="contador">1 / 6</p>
 
-<!-- VOLVER A GALERÍA -->
+<!-- MÚSICA -->
 
-<a href="galeria.html" class="volver">
-    ← GALERÍA
-</a>
+<section class="musica">
 
+    <button class="boton-musica" id="botonMusica">
+        ESCUCHAR MÚSICA
+    </button>
 
-<!-- BOTÓN DE MÚSICA -->
+    <p class="nota-musica">
+        Una marcha para acompañar este recorrido
+        por el Lunes Santo jerezano.
+    </p>
 
-<button class="musica" id="botonMusica">
-    ♪
-</button>
+    <div id="reproductor-musica"></div>
 
+</section>
 
-<!-- YOUTUBE -->
+<!-- VOLVER AL MENÚ -->
 
-<iframe
-    id="youtube"
-    class="youtube"
-    src="https://www.youtube.com/embed/B5SpENewfIc?start=0&enablejsapi=1&playsinline=1&controls=0&loop=1&playlist=B5SpENewfIc"
-    allow="autoplay">
-</iframe>
+<footer class="regreso">
 
+    <a href="index.html">
+        VOLVER A SEMANA SANTA DE JEREZ
+    </a>
+
+</footer>
 
 <script>
 
-const boton = document.getElementById("botonMusica");
+/* CAMBIO AUTOMÁTICO DE ESCENAS */
 
-const youtube = document.getElementById("youtube");
+const slides = document.querySelectorAll(".slide");
+const puntos = document.querySelectorAll(".punto");
+const contador = document.getElementById("contador");
 
-let sonando = false;
+let actual = 0;
+let intervalo;
+
+function mostrarSlide(numero) {
+
+    slides[actual].classList.remove("activo");
+    puntos[actual].classList.remove("activo");
+
+    actual = (numero + slides.length) % slides.length;
+
+    slides[actual].classList.add("activo");
+    puntos[actual].classList.add("activo");
+
+    contador.textContent = (actual + 1) + " / " + slides.length;
+}
+
+function siguienteSlide() {
+    mostrarSlide(actual + 1);
+}
+
+function anteriorSlide() {
+    mostrarSlide(actual - 1);
+}
+
+function iniciarAutomatico() {
+    clearInterval(intervalo);
+    intervalo = setInterval(siguienteSlide, 10000);
+}
+
+document.getElementById("siguiente").addEventListener("click", () => {
+    siguienteSlide();
+    iniciarAutomatico();
+});
+
+document.getElementById("anterior").addEventListener("click", () => {
+    anteriorSlide();
+    iniciarAutomatico();
+});
+
+puntos.forEach((punto, indice) => {
+    punto.addEventListener("click", () => {
+        mostrarSlide(indice);
+        iniciarAutomatico();
+    });
+});
+
+iniciarAutomatico();
 
 
-boton.addEventListener("click", function(){
+/* REPRODUCTOR DE YOUTUBE OCULTO */
 
-    if(!sonando){
+let reproductor;
+let reproduciendo = false;
 
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"playVideo","args":""}',
-            "*"
-        );
+function onYouTubeIframeAPIReady() {
 
-        boton.textContent = "Ⅱ";
+    reproductor = new YT.Player("reproductor-musica", {
 
-        sonando = true;
+        height: "1",
+        width: "1",
 
-    }else{
+        videoId: "q21mZB8tgOY",
 
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"pauseVideo","args":""}',
-            "*"
-        );
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: "q21mZB8tgOY",
+            playsinline: 1,
+            rel: 0
+        }
 
-        boton.textContent = "♪";
+    });
 
-        sonando = false;
+}
+
+const botonMusica = document.getElementById("botonMusica");
+
+botonMusica.addEventListener("click", () => {
+
+    if (!reproductor || typeof reproductor.playVideo !== "function") {
+        botonMusica.textContent = "CARGANDO MÚSICA...";
+        return;
+    }
+
+    if (reproduciendo) {
+
+        reproductor.pauseVideo();
+        reproduciendo = false;
+        botonMusica.textContent = "ESCUCHAR MÚSICA";
+
+    } else {
+
+        reproductor.playVideo();
+        reproduciendo = true;
+        botonMusica.textContent = "PAUSAR MÚSICA";
 
     }
 
 });
 
+const etiquetaYouTube = document.createElement("script");
+etiquetaYouTube.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiquetaYouTube);
+
 </script>
 
-
 </body>
-
 </html>
-```
+
+
 
 
