@@ -1,397 +1,513 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Miércoles Santo — Galería</title>
+<title>Miércoles Santo | Semana Santa de Jerez</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
+:root {
+    --negro: #000;
+    --dorado: #d4b574;
+    --marfil: #e8e0d1;
 }
 
-html,body{
-    margin:0;
-    padding:0;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    background:#080808;
-    font-family:Georgia,"Times New Roman",serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.escenario{
-    position:relative;
-    width:100vw;
-    height:100vh;
-    background:#080808;
+body {
+    background: var(--negro);
+    color: var(--marfil);
+    font-family: Georgia, serif;
+    min-height: 100vh;
 }
 
-.marco{
-    position:absolute;
-    top:50%;
-    left:50%;
-
-    transform:translate(-50%,-50%);
-
-    width:92vw;
-    max-width:1500px;
-    height:86vh;
-
-    border:1px solid #9b7a3c;
-    background:#000;
-
-    overflow:hidden;
-
-    box-shadow:
-        0 0 35px rgba(0,0,0,.8),
-        0 0 2px rgba(201,163,91,.4);
+header {
+    text-align: center;
+    padding: 65px 20px 35px;
 }
 
-
-/* IMÁGENES */
-
-.foto{
-    position:absolute;
-
-    inset:0;
-
-    width:100%;
-    height:100%;
-
-    object-fit:contain;
-
-    opacity:0;
-
-    animation:mostrar 36s infinite;
+h1 {
+    color: var(--dorado);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: normal;
+    letter-spacing: 5px;
 }
 
-
-/* SEIS IMÁGENES */
-
-.foto:nth-of-type(1){
-    animation-delay:0s;
+.subtitulo {
+    margin-top: 18px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--marfil);
+    font-style: italic;
 }
 
-.foto:nth-of-type(2){
-    animation-delay:6s;
+.linea {
+    width: 110px;
+    height: 1px;
+    background: var(--dorado);
+    margin: 30px auto;
 }
 
-.foto:nth-of-type(3){
-    animation-delay:12s;
+.contenedor {
+    width: 94%;
+    max-width: 1250px;
+    margin: 0 auto;
 }
 
-.foto:nth-of-type(4){
-    animation-delay:18s;
+.slide {
+    display: none;
+    animation: aparecer 1.2s ease;
 }
 
-.foto:nth-of-type(5){
-    animation-delay:24s;
+.slide.activo {
+    display: block;
 }
 
-.foto:nth-of-type(6){
-    animation-delay:30s;
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
+.pareja {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px;
+    align-items: start;
+}
 
-/* TRANSICIÓN */
+.titular {
+    text-align: center;
+    min-width: 0;
+}
 
-@keyframes mostrar{
+.titular img {
+    display: block;
+    width: 100%;
+    max-height: 590px;
+    object-fit: contain;
+    margin: 0 auto 25px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
+}
 
-    0%{
-        opacity:0;
+.titular h2 {
+    color: var(--dorado);
+    font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+    font-weight: normal;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    margin: 10px 0 15px;
+}
+
+.frase {
+    color: var(--marfil);
+    font-size: 1rem;
+    line-height: 1.8;
+    font-style: italic;
+    max-width: 480px;
+    margin: 0 auto 25px;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 35px 0 20px;
+}
+
+.controles button {
+    background: transparent;
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+    padding: 12px 20px;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.controles button:hover {
+    background: var(--dorado);
+    color: var(--negro);
+}
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0 55px;
+}
+
+.punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--dorado);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.punto.activo {
+    background: var(--dorado);
+}
+
+.volver {
+    display: block;
+    width: fit-content;
+    margin: 45px auto 60px;
+    color: var(--dorado);
+    text-decoration: none;
+    border-top: 1px solid var(--dorado);
+    border-bottom: 1px solid var(--dorado);
+    padding: 13px 25px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.volver:hover {
+    background: var(--dorado);
+    color: var(--negro);
+}
+
+.musica {
+    text-align: center;
+    margin: 35px 0;
+}
+
+.musica button {
+    background: transparent;
+    color: var(--dorado);
+    border: 1px solid var(--dorado);
+    padding: 12px 22px;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.musica button:hover {
+    background: var(--dorado);
+    color: #000;
+}
+
+#reproductor-musica {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: -10px;
+    bottom: -10px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+footer {
+    text-align: center;
+    color: #9c927f;
+    font-size: 0.85rem;
+    padding: 20px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding-top: 45px;
     }
 
-    5%{
-        opacity:1;
+    .pareja {
+        grid-template-columns: 1fr;
+        gap: 30px;
     }
 
-    16%{
-        opacity:1;
+    .titular img {
+        max-height: 480px;
     }
 
-    21%{
-        opacity:0;
+    .controles {
+        gap: 12px;
     }
 
-    100%{
-        opacity:0;
+    .controles button {
+        padding: 11px 14px;
     }
-
 }
-
-
-/* TÍTULO */
-
-.titulo{
-    position:absolute;
-
-    top:20px;
-    left:0;
-    right:0;
-
-    text-align:center;
-
-    color:#e8dcc5;
-
-    font-size:28px;
-
-    letter-spacing:5px;
-
-    text-shadow:0 2px 8px #000;
-
-    z-index:20;
-
-    pointer-events:none;
-}
-
-
-/* BOTÓN MÚSICA */
-
-.musica{
-    position:fixed;
-
-    right:25px;
-    bottom:25px;
-
-    width:52px;
-    height:52px;
-
-    border-radius:50%;
-
-    border:1px solid #c9a35b;
-
-    background:#111;
-
-    color:#c9a35b;
-
-    font-size:23px;
-
-    cursor:pointer;
-
-    z-index:9999;
-
-    box-shadow:0 0 12px rgba(201,163,91,.25);
-}
-
-.musica:hover{
-    background:#c9a35b;
-    color:#080808;
-}
-
-
-/* YOUTUBE OCULTO */
-
-.youtube{
-    position:fixed;
-
-    width:1px;
-    height:1px;
-
-    opacity:0;
-
-    pointer-events:none;
-
-    left:-10px;
-    top:-10px;
-}
-
-
-/* VOLVER */
-
-.volver{
-    position:fixed;
-
-    left:25px;
-    bottom:28px;
-
-    color:#c9a35b;
-
-    text-decoration:none;
-
-    font-size:16px;
-
-    letter-spacing:2px;
-
-    z-index:9999;
-
-    text-shadow:0 2px 5px #000;
-
-    transition:color .3s ease;
-}
-
-.volver:hover{
-    color:#e8dcc5;
-}
-
-
-/* MÓVIL */
-
-@media(max-width:800px){
-
-    .marco{
-        width:94vw;
-        height:82vh;
-    }
-
-    .titulo{
-        font-size:21px;
-        letter-spacing:3px;
-        top:14px;
-    }
-
-    .volver{
-        left:15px;
-        bottom:18px;
-        font-size:14px;
-    }
-
-    .musica{
-        right:15px;
-        bottom:15px;
-    }
-
-}
-
 </style>
-
 </head>
-
 
 <body>
 
+<header>
+    <h1>MIÉRCOLES SANTO</h1>
+    <div class="linea"></div>
+    <p class="subtitulo">
+        Jerez se adentra en el misterio de la Pasión,<br>
+        entre el silencio, el dolor y la esperanza.
+    </p>
+</header>
 
-<div class="escenario">
+<main class="contenedor">
 
-    <div class="marco">
+    <!-- PRIMERA PAREJA -->
+    <section class="slide activo">
+        <div class="pareja">
 
-        <div class="titulo">
-            MIÉRCOLES SANTO
+            <article class="titular">
+                <img src="image_627db132.jpg"
+                     alt="Nuestro Padre Jesús del Prendimiento">
+                <h2>NUESTRO PADRE JESÚS DEL PRENDIMIENTO</h2>
+                <p class="frase">
+                    «En la noche de Jerez, su mirada nos recuerda
+                    el comienzo de un camino de entrega y sacrificio».
+                </p>
+            </article>
+
+            <article class="titular">
+                <img src="image_a457e569.jpg"
+                     alt="María Santísima del Desamparo">
+                <h2>MARÍA SANTÍSIMA DEL DESAMPARO</h2>
+                <p class="frase">
+                    «En su desamparo encontramos el rostro de una
+                    Madre que permanece junto al dolor de su Hijo».
+                </p>
+            </article>
+
         </div>
+    </section>
 
+    <!-- SEGUNDA PAREJA -->
+    <section class="slide">
+        <div class="pareja">
 
-        <!-- IMAGEN 1 -->
+            <article class="titular">
+                <img src="image_b90f6e51.jpg"
+                     alt="Nuestro Señor Jesucristo de la Flagelación">
+                <h2>NUESTRO SEÑOR JESUCRISTO DE LA FLAGELACIÓN</h2>
+                <p class="frase">
+                    «Cada herida habla de un amor inmenso,
+                    capaz de soportarlo todo por nosotros».
+                </p>
+            </article>
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/5b8c4178-c575-4ff5-aeaf-1e316a3237be_source-aspect-ratio_1600w_0.webp"
-            alt="Miércoles Santo">
+            <article class="titular">
+                <img src="image_8f863e78.jpg"
+                     alt="María Santísima de la Amargura">
+                <h2>MARÍA SANTÍSIMA DE LA AMARGURA</h2>
+                <p class="frase">
+                    «Su amargura es el reflejo de un corazón de Madre
+                    que acompaña en silencio el sufrimiento».
+                </p>
+            </article>
 
+        </div>
+    </section>
 
-        <!-- IMAGEN 2 -->
+    <!-- TERCERA PAREJA -->
+    <section class="slide">
+        <div class="pareja">
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/9a00b7db-3082-418d-a3e0-9ba803166898_source-aspect-ratio_1600w_0.webp"
-            alt="Miércoles Santo">
+            <article class="titular">
+                <img src="image_c180eca.jpg"
+                     alt="Nuestro Padre Jesús en Soberano Poder">
+                <h2>NUESTRO PADRE JESÚS EN SOBERANO PODER</h2>
+                <p class="frase">
+                    «Ante su presencia, el alma se detiene
+                    y la fe encuentra palabras que no necesita pronunciar».
+                </p>
+            </article>
 
+            <article class="titular">
+                <img src="image_2cc9290e.jpg"
+                     alt="María Santísima de las Mercedes">
+                <h2>MARÍA SANTÍSIMA DE LAS MERCEDES</h2>
+                <p class="frase">
+                    «Bajo su mirada maternal, Jerez encuentra
+                    consuelo, protección y esperanza».
+                </p>
+            </article>
 
-        <!-- IMAGEN 3 -->
+        </div>
+    </section>
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/7c512e18-c8be-4715-8fd8-5cd222ed5997_source-aspect-ratio_1600w_0.webp"
-            alt="Miércoles Santo">
+    <!-- CUARTA PAREJA -->
+    <section class="slide">
+        <div class="pareja">
 
+            <article class="titular">
+                <img src="image_6a7aeb98.jpg"
+                     alt="Nuestro Padre Jesús de la Salud en sus Tres Caídas">
+                <h2>NUESTRO PADRE JESÚS DE LA SALUD EN SUS TRES CAÍDAS</h2>
+                <p class="frase">
+                    «Aunque el camino sea difícil y las fuerzas falten,
+                    siempre queda la esperanza de volver a levantarse».
+                </p>
+            </article>
 
-        <!-- IMAGEN 4 -->
+            <article class="titular">
+                <img src="image_6ae338d.jpg"
+                     alt="Nuestra Señora de los Dolores">
+                <h2>NUESTRA SEÑORA DE LOS DOLORES</h2>
+                <p class="frase">
+                    «En sus lágrimas se encuentra el dolor de una Madre
+                    y la fuerza silenciosa del amor».
+                </p>
+            </article>
 
-        <img
-            class="foto"
-            src="https://www.andaluciainformacion.es/asset/thumbnail,992,558,center,center/media/andaluciainformacion/images/2026/03/30/2026033010164499487.jpg"
-            alt="Miércoles Santo">
+        </div>
+    </section>
 
+    <!-- QUINTA PAREJA -->
+    <section class="slide">
+        <div class="pareja">
 
-        <!-- IMAGEN 5 -->
+            <article class="titular">
+                <img src="image_97b814b5.jpg"
+                     alt="Nuestro Señor del Amparo">
+                <h2>NUESTRO SEÑOR DEL AMPARO</h2>
+                <p class="frase">
+                    «En su presencia descubrimos que incluso
+                    en los momentos más difíciles nunca estamos solos».
+                </p>
+            </article>
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/83aa06fb-8126-4b03-94ac-2eafa6e461cd_source-aspect-ratio_1600w_0.webp"
-            alt="Miércoles Santo">
+            <article class="titular">
+                <img src="image_edd95785.jpg"
+                     alt="María Santísima del Desconsuelo">
+                <h2>MARÍA SANTÍSIMA DEL DESCONSUELO</h2>
+                <p class="frase">
+                    «Su mirada recoge nuestras penas y nos ofrece
+                    el consuelo de quien nunca deja de amar».
+                </p>
+            </article>
 
+        </div>
+    </section>
 
-        <!-- IMAGEN 6 -->
+</main>
 
-        <img
-            class="foto"
-            src="https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2024/10/DOLORES-5-scaled.jpg?resize=1024%2C684&ssl=1"
-            alt="Miércoles Santo">
-
-    </div>
-
+<div class="controles">
+    <button onclick="cambiarSlide(-1)">ANTERIOR</button>
+    <button onclick="cambiarSlide(1)">SIGUIENTE</button>
 </div>
 
+<div class="indicadores" id="indicadores"></div>
 
-<!-- VOLVER A GALERÍA -->
+<div class="musica">
+    <button id="boton-musica" onclick="alternarMusica()">
+        ESCUCHAR MARCHA
+    </button>
+</div>
 
-<a href="galeria.html" class="volver">
-    ← GALERÍA
-</a>
+<div id="reproductor-musica">
+    <div id="youtube-player"></div>
+</div>
 
+<a class="volver" href="index.html">VOLVER A SEMANA SANTA</a>
 
-<!-- BOTÓN DE MÚSICA -->
-
-<button class="musica" id="botonMusica">
-    ♪
-</button>
-
-
-<!-- YOUTUBE -->
-
-<iframe
-    id="youtube"
-    class="youtube"
-    src="https://www.youtube.com/embed/NOSB-ekHGcQ?start=0&enablejsapi=1&playsinline=1&controls=0&loop=1&playlist=NOSB-ekHGcQ"
-    allow="autoplay">
-</iframe>
-
+<footer>
+    SEMANA SANTA DE JEREZ · FE, TRADICIÓN Y DEVOCIÓN
+</footer>
 
 <script>
+const slides = document.querySelectorAll(".slide");
+const zonaIndicadores = document.getElementById("indicadores");
 
-const boton = document.getElementById("botonMusica");
+let slideActual = 0;
+let temporizador;
 
-const youtube = document.getElementById("youtube");
-
-let sonando = false;
-
-
-boton.addEventListener("click", function(){
-
-    if(!sonando){
-
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"playVideo","args":""}',
-            "*"
-        );
-
-        boton.textContent = "Ⅱ";
-
-        sonando = true;
-
-    }else{
-
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"pauseVideo","args":""}',
-            "*"
-        );
-
-        boton.textContent = "♪";
-
-        sonando = false;
-
-    }
-
+slides.forEach((slide, indice) => {
+    const punto = document.createElement("button");
+    punto.className = "punto" + (indice === 0 ? " activo" : "");
+    punto.setAttribute("aria-label", "Mostrar pareja " + (indice + 1));
+    punto.addEventListener("click", () => mostrarSlide(indice));
+    zonaIndicadores.appendChild(punto);
 });
 
+const puntos = document.querySelectorAll(".punto");
+
+function mostrarSlide(indice) {
+    slides[slideActual].classList.remove("activo");
+    puntos[slideActual].classList.remove("activo");
+
+    slideActual = (indice + slides.length) % slides.length;
+
+    slides[slideActual].classList.add("activo");
+    puntos[slideActual].classList.add("activo");
+
+    reiniciarTemporizador();
+}
+
+function cambiarSlide(direccion) {
+    mostrarSlide(slideActual + direccion);
+}
+
+function reiniciarTemporizador() {
+    clearInterval(temporizador);
+    temporizador = setInterval(() => {
+        mostrarSlide(slideActual + 1);
+    }, 10000);
+}
+
+reiniciarTemporizador();
+
+
+// MÚSICA DE FONDO: MIÉRCOLES SANTO
+let reproductor;
+let reproduciendo = false;
+
+function onYouTubeIframeAPIReady() {
+    reproductor = new YT.Player("youtube-player", {
+        height: "1",
+        width: "1",
+        videoId: "y5x_W6RKKDY",
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: "y5x_W6RKKDY"
+        },
+        events: {
+            onReady: function() {}
+        }
+    });
+}
+
+const etiquetaYouTube = document.createElement("script");
+etiquetaYouTube.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiquetaYouTube);
+
+function alternarMusica() {
+    const boton = document.getElementById("boton-musica");
+
+    if (!reproductor || typeof reproductor.playVideo !== "function") {
+        boton.textContent = "ESPERA UN MOMENTO...";
+        return;
+    }
+
+    if (!reproduciendo) {
+        reproductor.playVideo();
+        reproduciendo = true;
+        boton.textContent = "PAUSAR MARCHA";
+    } else {
+        reproductor.pauseVideo();
+        reproduciendo = false;
+        boton.textContent = "ESCUCHAR MARCHA";
+    }
+}
 </script>
 
-
 </body>
-
 </html>
+
 
