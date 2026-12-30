@@ -1,399 +1,648 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Viernes Santo — Galería</title>
+<title>Viernes Santo | Semana Santa de Jerez</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
+:root {
+    --negro: #080808;
+    --dorado: #d4b574;
+    --marfil: #e8e0d1;
 }
 
-html,body{
-    margin:0;
-    padding:0;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    background:#080808;
-    font-family:Georgia,"Times New Roman",serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.escenario{
-    position:relative;
-    width:100vw;
-    height:100vh;
-    background:#080808;
+body {
+    background: var(--negro);
+    color: var(--marfil);
+    font-family: Georgia, serif;
+    min-height: 100vh;
 }
 
-.marco{
-    position:absolute;
-
-    top:50%;
-    left:50%;
-
-    transform:translate(-50%,-50%);
-
-    width:92vw;
-    max-width:1500px;
-    height:86vh;
-
-    border:1px solid #9b7a3c;
-
-    background:#000;
-
-    overflow:hidden;
-
-    box-shadow:
-        0 0 35px rgba(0,0,0,.8),
-        0 0 2px rgba(201,163,91,.4);
+header {
+    text-align: center;
+    padding: 60px 20px 35px;
 }
 
-
-/* IMÁGENES */
-
-.foto{
-    position:absolute;
-
-    inset:0;
-
-    width:100%;
-    height:100%;
-
-    object-fit:contain;
-
-    opacity:0;
-
-    animation:mostrar 36s infinite;
+h1 {
+    color: var(--dorado);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: normal;
+    letter-spacing: 5px;
 }
 
-
-/* SEIS IMÁGENES */
-
-.foto:nth-of-type(1){
-    animation-delay:0s;
+.subtitulo {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--marfil);
+    font-style: italic;
 }
 
-.foto:nth-of-type(2){
-    animation-delay:6s;
+.linea {
+    width: 110px;
+    height: 1px;
+    background: var(--dorado);
+    margin: 30px auto;
 }
 
-.foto:nth-of-type(3){
-    animation-delay:12s;
+.contenedor {
+    width: 94%;
+    max-width: 1250px;
+    margin: 0 auto;
 }
 
-.foto:nth-of-type(4){
-    animation-delay:18s;
+.slide {
+    display: none;
+    animation: aparecer 1.2s ease;
 }
 
-.foto:nth-of-type(5){
-    animation-delay:24s;
+.slide.activo {
+    display: block;
 }
 
-.foto:nth-of-type(6){
-    animation-delay:30s;
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
+.pareja {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px;
+    align-items: start;
+}
 
-/* TRANSICIÓN */
+.titular {
+    text-align: center;
+    min-width: 0;
+}
 
-@keyframes mostrar{
+.titular img {
+    display: block;
+    width: 100%;
+    max-height: 590px;
+    object-fit: contain;
+    margin: 0 auto 25px;
 
-    0%{
-        opacity:0;
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        #000 65%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        #000 65%,
+        transparent 100%
+    );
+}
+
+.titular h2 {
+    color: var(--dorado);
+    font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+    font-weight: normal;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    margin: 10px 0 15px;
+}
+
+.frase {
+    color: var(--marfil);
+    font-size: 1rem;
+    line-height: 1.8;
+    font-style: italic;
+    max-width: 480px;
+    margin: 0 auto 25px;
+}
+
+/* IMAGEN INDIVIDUAL */
+
+.slide.individual .pareja {
+    display: block;
+}
+
+.slide.individual .titular {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.slide.individual .titular img {
+    max-height: 700px;
+    width: 100%;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 35px 0 20px;
+}
+
+.controles button {
+    background: transparent;
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+    padding: 12px 20px;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.controles button:hover {
+    background: var(--dorado);
+    color: var(--negro);
+}
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0 55px;
+}
+
+.punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--dorado);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.punto.activo {
+    background: var(--dorado);
+}
+
+.musica {
+    text-align: center;
+    margin: 35px 0;
+}
+
+.musica button {
+    background: transparent;
+    color: var(--dorado);
+    border: 1px solid var(--dorado);
+    padding: 12px 22px;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.musica button:hover {
+    background: var(--dorado);
+    color: #000;
+}
+
+#reproductor-musica {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: -10px;
+    bottom: -10px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.volver {
+    display: block;
+    width: fit-content;
+    margin: 45px auto 60px;
+    color: var(--dorado);
+    text-decoration: none;
+    border-top: 1px solid var(--dorado);
+    border-bottom: 1px solid var(--dorado);
+    padding: 13px 25px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.volver:hover {
+    background: var(--dorado);
+    color: var(--negro);
+}
+
+footer {
+    text-align: center;
+    color: #9c927f;
+    font-size: 0.85rem;
+    padding: 20px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding-top: 45px;
     }
 
-    5%{
-        opacity:1;
+    .pareja {
+        grid-template-columns: 1fr;
+        gap: 30px;
     }
 
-    16%{
-        opacity:1;
+    .titular img {
+        max-height: 480px;
     }
 
-    21%{
-        opacity:0;
+    .slide.individual .titular img {
+        max-height: 550px;
     }
 
-    100%{
-        opacity:0;
+    .controles {
+        gap: 12px;
     }
 
-}
-
-
-/* TÍTULO */
-
-.titulo{
-    position:absolute;
-
-    top:20px;
-    left:0;
-    right:0;
-
-    text-align:center;
-
-    color:#e8dcc5;
-
-    font-size:28px;
-
-    letter-spacing:5px;
-
-    text-shadow:0 2px 8px #000;
-
-    z-index:20;
-
-    pointer-events:none;
-}
-
-
-/* BOTÓN MÚSICA */
-
-.musica{
-    position:fixed;
-
-    right:25px;
-    bottom:25px;
-
-    width:52px;
-    height:52px;
-
-    border-radius:50%;
-
-    border:1px solid #c9a35b;
-
-    background:#111;
-
-    color:#c9a35b;
-
-    font-size:23px;
-
-    cursor:pointer;
-
-    z-index:9999;
-
-    box-shadow:0 0 12px rgba(201,163,91,.25);
-}
-
-.musica:hover{
-    background:#c9a35b;
-    color:#080808;
-}
-
-
-/* YOUTUBE OCULTO */
-
-.youtube{
-    position:fixed;
-
-    width:1px;
-    height:1px;
-
-    opacity:0;
-
-    pointer-events:none;
-
-    left:-10px;
-    top:-10px;
-}
-
-
-/* VOLVER */
-
-.volver{
-    position:fixed;
-
-    left:25px;
-    bottom:28px;
-
-    color:#c9a35b;
-
-    text-decoration:none;
-
-    font-size:16px;
-
-    letter-spacing:2px;
-
-    z-index:9999;
-
-    text-shadow:0 2px 5px #000;
-
-    transition:color .3s ease;
-}
-
-.volver:hover{
-    color:#e8dcc5;
-}
-
-
-/* MÓVIL */
-
-@media(max-width:800px){
-
-    .marco{
-        width:94vw;
-        height:82vh;
+    .controles button {
+        padding: 11px 14px;
     }
-
-    .titulo{
-        font-size:21px;
-        letter-spacing:3px;
-        top:14px;
-    }
-
-    .volver{
-        left:15px;
-        bottom:18px;
-        font-size:14px;
-    }
-
-    .musica{
-        right:15px;
-        bottom:15px;
-    }
-
 }
-
 </style>
-
 </head>
-
 
 <body>
 
+<header>
+    <h1>VIERNES SANTO</h1>
 
-<div class="escenario">
+    <div class="linea"></div>
 
-    <div class="marco">
+    <p class="subtitulo">
+        Jerez contempla el misterio de la cruz,<br>
+        entre el silencio, el sacrificio y la esperanza.
+    </p>
+</header>
 
-        <div class="titulo">
-            VIERNES SANTO
+<main class="contenedor">
+
+    <!-- PRIMERA ESCENA -->
+
+    <section class="slide activo">
+
+        <div class="pareja">
+
+            <article class="titular">
+
+                <img src="image_61f04f0e.jpg"
+                     alt="Sagrado Descendimiento de Nuestro Señor Jesucristo">
+
+                <h2>
+                    SAGRADO DESCENDIMIENTO DE NUESTRO SEÑOR JESUCRISTO
+                </h2>
+
+                <p class="frase">
+                    «El misterio del Descendimiento nos invita
+                    a contemplar el sacrificio de Cristo
+                    y la grandeza de su entrega».
+                </p>
+
+            </article>
+
+            <article class="titular">
+
+                <img src="image_8a80fa5b.jpg"
+                     alt="Nuestra Madre y Señora de la Soledad">
+
+                <h2>
+                    NUESTRA MADRE Y SEÑORA DE LA SOLEDAD
+                </h2>
+
+                <p class="frase">
+                    «En la soledad de su dolor,
+                    una Madre permanece fiel
+                    junto al recuerdo de su Hijo».
+                </p>
+
+            </article>
+
         </div>
 
-
-        <!-- IMAGEN 1 -->
-
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/0612c709-bdaa-4091-a47d-6ee0b62de51a_source-aspect-ratio_1600w_0.webp"
-            alt="Viernes Santo">
+    </section>
 
 
-        <!-- IMAGEN 2 -->
+    <!-- SEGUNDA ESCENA: LORETO SOLA -->
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/f1aee095-5c6f-4e3f-8c73-e633b5c48100_16-9-aspect-ratio_1600w_0_x1268y357.webp"
-            alt="Viernes Santo">
+    <section class="slide individual">
 
+        <div class="pareja">
 
-        <!-- IMAGEN 3 -->
+            <article class="titular">
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/d86a1424-7c27-4d4d-9de8-a0cd7f445b97_source-aspect-ratio_1600w_0.webp"
-            alt="Viernes Santo">
+                <img src="image_785aa412.jpg"
+                     alt="Nuestra Señora de Loreto en su Soledad">
 
+                <h2>
+                    NUESTRA SEÑORA DE LORETO EN SU SOLEDAD
+                </h2>
 
-        <!-- IMAGEN 4 -->
+                <p class="frase">
+                    «Sola en su caminar, su presencia llena
+                    de recogimiento y devoción la noche de Jerez».
+                </p>
 
-        <img
-            class="foto"
-            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Viernes_Santo_2019_Jerez-IMG_5304.jpg/960px-Viernes_Santo_2019_Jerez-IMG_5304.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
-            alt="Viernes Santo">
+            </article>
 
+        </div>
 
-        <!-- IMAGEN 5 -->
-
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/5c406bf3-1324-4b34-ad71-667ebdcedcfe_source-aspect-ratio_1600w_0.webp"
-            alt="Viernes Santo">
+    </section>
 
 
-        <!-- IMAGEN 6 -->
+    <!-- TERCERA ESCENA -->
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/0155c18f-dff2-41dd-8fc1-f5d6e425ca32_source-aspect-ratio_1600w_0.webp"
-            alt="Viernes Santo">
+    <section class="slide">
 
-    </div>
+        <div class="pareja">
+
+            <article class="titular">
+
+                <img src="image_b475fd9f.jpg"
+                     alt="Santísimo Cristo de la Exaltación">
+
+                <h2>
+                    SANTÍSIMO CRISTO DE LA EXALTACIÓN
+                </h2>
+
+                <p class="frase">
+                    «La cruz se eleva ante nuestros ojos
+                    y nos recuerda el amor y el sacrificio
+                    de quien dio su vida por nosotros».
+                </p>
+
+            </article>
+
+            <article class="titular">
+
+                <img src="image_94d5f0c4.jpg"
+                     alt="María Santísima de la Concepción Coronada">
+
+                <h2>
+                    MARÍA SANTÍSIMA DE LA CONCEPCIÓN CORONADA
+                </h2>
+
+                <p class="frase">
+                    «Su mirada serena acompaña el dolor
+                    y mantiene viva la esperanza
+                    en el corazón de sus devotos».
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUARTA ESCENA -->
+
+    <section class="slide">
+
+        <div class="pareja">
+
+            <article class="titular">
+
+                <img src="image_f1f115e8.jpg"
+                     alt="Santísimo Cristo de la Expiración">
+
+                <h2>
+                    SANTÍSIMO CRISTO DE LA EXPIRACIÓN
+                </h2>
+
+                <p class="frase">
+                    «En el último aliento de Cristo,
+                    Jerez encuentra un profundo motivo
+                    para la oración y la reflexión».
+                </p>
+
+            </article>
+
+            <article class="titular">
+
+                <img src="image_994e7986.jpg"
+                     alt="María Santísima del Valle Coronada">
+
+                <h2>
+                    MARÍA SANTÍSIMA DEL VALLE CORONADA
+                </h2>
+
+                <p class="frase">
+                    «Bajo su corona, su rostro de Madre
+                    nos habla de amor, de dolor
+                    y de esperanza».
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- CONTROLES DE LAS ESCENAS -->
+
+<div class="controles">
+
+    <button onclick="cambiarSlide(-1)">
+        ANTERIOR
+    </button>
+
+    <button onclick="cambiarSlide(1)">
+        SIGUIENTE
+    </button>
 
 </div>
 
+<div class="indicadores" id="indicadores"></div>
 
-<!-- VOLVER A GALERÍA -->
 
-<a href="galeria.html" class="volver">
-    ← GALERÍA
+<!-- MÚSICA -->
+
+<div class="musica">
+
+    <button id="boton-musica" onclick="alternarMusica()">
+        ESCUCHAR MARCHA
+    </button>
+
+</div>
+
+<div id="reproductor-musica">
+    <div id="youtube-player"></div>
+</div>
+
+
+<a class="volver" href="index.html">
+    VOLVER A SEMANA SANTA
 </a>
 
-
-<!-- BOTÓN DE MÚSICA -->
-
-<button class="musica" id="botonMusica">
-    ♪
-</button>
-
-
-<!-- YOUTUBE -->
-
-<iframe
-    id="youtube"
-    class="youtube"
-    src="https://www.youtube.com/embed/98-Wkazaq2U?start=23&enablejsapi=1&playsinline=1&controls=0&loop=1&playlist=98-Wkazaq2U"
-    allow="autoplay">
-</iframe>
+<footer>
+    SEMANA SANTA DE JEREZ · FE, TRADICIÓN Y DEVOCIÓN
+</footer>
 
 
 <script>
 
-const boton = document.getElementById("botonMusica");
+const slides = document.querySelectorAll(".slide");
 
-const youtube = document.getElementById("youtube");
+const zonaIndicadores =
+    document.getElementById("indicadores");
 
-let sonando = false;
+let slideActual = 0;
+let temporizador;
 
+slides.forEach((slide, indice) => {
 
-boton.addEventListener("click", function(){
+    const punto = document.createElement("button");
 
-    if(!sonando){
+    punto.className =
+        "punto" + (indice === 0 ? " activo" : "");
 
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"playVideo","args":""}',
-            "*"
-        );
+    punto.setAttribute(
+        "aria-label",
+        "Mostrar escena " + (indice + 1)
+    );
 
-        boton.textContent = "Ⅱ";
+    punto.addEventListener("click", () => {
+        mostrarSlide(indice);
+    });
 
-        sonando = true;
-
-    }else{
-
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"pauseVideo","args":""}',
-            "*"
-        );
-
-        boton.textContent = "♪";
-
-        sonando = false;
-
-    }
+    zonaIndicadores.appendChild(punto);
 
 });
 
+const puntos = document.querySelectorAll(".punto");
+
+
+function mostrarSlide(indice) {
+
+    slides[slideActual].classList.remove("activo");
+    puntos[slideActual].classList.remove("activo");
+
+    slideActual =
+        (indice + slides.length) % slides.length;
+
+    slides[slideActual].classList.add("activo");
+    puntos[slideActual].classList.add("activo");
+
+    reiniciarTemporizador();
+
+}
+
+
+function cambiarSlide(direccion) {
+
+    mostrarSlide(slideActual + direccion);
+
+}
+
+
+function reiniciarTemporizador() {
+
+    clearInterval(temporizador);
+
+    temporizador = setInterval(() => {
+
+        mostrarSlide(slideActual + 1);
+
+    }, 10000);
+
+}
+
+reiniciarTemporizador();
+
+
+// MÚSICA DE VIERNES SANTO
+
+let reproductor;
+let reproduciendo = false;
+
+
+function onYouTubeIframeAPIReady() {
+
+    reproductor = new YT.Player("youtube-player", {
+
+        height: "1",
+        width: "1",
+
+        videoId: "PxmgLZQkoxk",
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: "PxmgLZQkoxk"
+        },
+
+        events: {
+            onReady: function() {}
+        }
+
+    });
+
+}
+
+
+const etiquetaYouTube = document.createElement("script");
+
+etiquetaYouTube.src =
+    "https://www.youtube.com/iframe_api";
+
+document.head.appendChild(etiquetaYouTube);
+
+
+function alternarMusica() {
+
+    const boton =
+        document.getElementById("boton-musica");
+
+    if (!reproductor ||
+        typeof reproductor.playVideo !== "function") {
+
+        boton.textContent = "ESPERA UN MOMENTO...";
+        return;
+
+    }
+
+    if (!reproduciendo) {
+
+        reproductor.playVideo();
+
+        reproduciendo = true;
+
+        boton.textContent = "PAUSAR MARCHA";
+
+    } else {
+
+        reproductor.pauseVideo();
+
+        reproduciendo = false;
+
+        boton.textContent = "ESCUCHAR MARCHA";
+
+    }
+
+}
+
 </script>
 
-
 </body>
-
 </html>
+
 
