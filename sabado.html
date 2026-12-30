@@ -1,395 +1,413 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Sábado — Galería</title>
+<title>Sábado Santo | Semana Santa de Jerez</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
+:root {
+    --negro: #080808;
+    --dorado: #d4b574;
+    --marfil: #e8e0d1;
 }
 
-html,body{
-    margin:0;
-    padding:0;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    background:#080808;
-    font-family:Georgia,"Times New Roman",serif;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.escenario{
-    position:relative;
-    width:100vw;
-    height:100vh;
-    background:#080808;
+body {
+    background: var(--negro);
+    color: var(--marfil);
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    text-align: center;
 }
 
-.marco{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-
-    width:92vw;
-    max-width:1500px;
-    height:86vh;
-
-    border:1px solid #9b7a3c;
-    background:#000;
-
-    overflow:hidden;
-
-    box-shadow:
-        0 0 35px rgba(0,0,0,.8),
-        0 0 2px rgba(201,163,91,.4);
+header {
+    padding: 38px 15px 20px;
 }
 
-
-/* IMÁGENES */
-
-.foto{
-    position:absolute;
-    inset:0;
-
-    width:100%;
-    height:100%;
-
-    object-fit:contain;
-
-    opacity:0;
-
-    animation:mostrar 36s infinite;
+h1 {
+    color: var(--dorado);
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: 5px;
+    font-weight: normal;
 }
 
-
-/* SEIS IMÁGENES */
-
-.foto:nth-of-type(1){
-    animation-delay:0s;
+.subtitulo {
+    color: var(--marfil);
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-top: 15px;
 }
 
-.foto:nth-of-type(2){
-    animation-delay:6s;
+.linea {
+    width: 110px;
+    height: 1px;
+    background: var(--dorado);
+    margin: 25px auto;
 }
 
-.foto:nth-of-type(3){
-    animation-delay:12s;
+.contenedor {
+    width: 94%;
+    max-width: 1250px;
+    margin: auto;
 }
 
-.foto:nth-of-type(4){
-    animation-delay:18s;
+.slide {
+    display: none;
+    animation: aparecer 1.2s ease;
 }
 
-.foto:nth-of-type(5){
-    animation-delay:24s;
+.slide.activo {
+    display: block;
 }
 
-.foto:nth-of-type(6){
-    animation-delay:30s;
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
+.pareja {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: center;
+}
 
-/* TRANSICIÓN */
+.titular {
+    min-width: 0;
+}
 
-@keyframes mostrar{
+.titular img {
+    width: 100%;
+    height: 590px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    filter: drop-shadow(0 0 25px rgba(212,181,116,0.12));
+    -webkit-mask-image: radial-gradient(ellipse, black 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse, black 68%, transparent 100%);
+}
 
-    0%{
-        opacity:0;
+.nombre {
+    color: var(--dorado);
+    font-size: clamp(16px, 2vw, 21px);
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin: 15px 5px 25px;
+    text-transform: uppercase;
+}
+
+.slide.individual .pareja {
+    display: block;
+}
+
+.slide.individual .titular {
+    max-width: 850px;
+    margin: auto;
+}
+
+.slide.individual .titular img {
+    height: 690px;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px auto 15px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+    padding: 12px 24px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--dorado);
+    color: var(--negro);
+}
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto 35px;
+}
+
+.punto {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--dorado);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.punto.activo {
+    background: var(--dorado);
+}
+
+.musica {
+    margin: 35px auto;
+}
+
+#estadoMusica {
+    color: var(--dorado);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+.volver {
+    display: inline-block;
+    color: var(--dorado);
+    text-decoration: none;
+    border: 1px solid var(--dorado);
+    padding: 13px 25px;
+    margin: 20px auto 50px;
+    letter-spacing: 2px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.volver:hover {
+    background: var(--dorado);
+    color: var(--negro);
+}
+
+footer {
+    color: #998b70;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 20px;
+}
+
+@media (max-width: 700px) {
+    .pareja {
+        grid-template-columns: 1fr;
+        gap: 5px;
     }
 
-    5%{
-        opacity:1;
+    .titular img {
+        height: auto;
+        max-height: 520px;
     }
 
-    16%{
-        opacity:1;
+    .slide.individual .titular img {
+        height: auto;
+        max-height: 620px;
     }
 
-    21%{
-        opacity:0;
+    .nombre {
+        margin-top: 8px;
+        margin-bottom: 20px;
     }
 
-    100%{
-        opacity:0;
+    .controles {
+        gap: 10px;
     }
 
-}
-
-
-/* TÍTULO */
-
-.titulo{
-    position:absolute;
-
-    top:20px;
-    left:0;
-    right:0;
-
-    text-align:center;
-
-    color:#e8dcc5;
-
-    font-size:28px;
-
-    letter-spacing:5px;
-
-    text-shadow:0 2px 8px #000;
-
-    z-index:20;
-
-    pointer-events:none;
-}
-
-
-/* BOTÓN MÚSICA */
-
-.musica{
-    position:fixed;
-
-    right:25px;
-    bottom:25px;
-
-    width:52px;
-    height:52px;
-
-    border-radius:50%;
-
-    border:1px solid #c9a35b;
-
-    background:#111;
-
-    color:#c9a35b;
-
-    font-size:23px;
-
-    cursor:pointer;
-
-    z-index:9999;
-
-    box-shadow:0 0 12px rgba(201,163,91,.25);
-}
-
-.musica:hover{
-    background:#c9a35b;
-    color:#080808;
-}
-
-
-/* YOUTUBE OCULTO */
-
-.youtube{
-    position:fixed;
-
-    width:1px;
-    height:1px;
-
-    opacity:0;
-
-    pointer-events:none;
-
-    left:-10px;
-    top:-10px;
-}
-
-
-/* VOLVER */
-
-.volver{
-    position:fixed;
-
-    left:25px;
-    bottom:28px;
-
-    color:#c9a35b;
-
-    text-decoration:none;
-
-    font-size:16px;
-
-    letter-spacing:2px;
-
-    z-index:9999;
-
-    text-shadow:0 2px 5px #000;
-
-    transition:color .3s ease;
-}
-
-.volver:hover{
-    color:#e8dcc5;
-}
-
-
-/* MÓVIL */
-
-@media(max-width:800px){
-
-    .marco{
-        width:94vw;
-        height:82vh;
+    button {
+        padding: 11px 15px;
     }
-
-    .titulo{
-        font-size:21px;
-        letter-spacing:3px;
-        top:14px;
-    }
-
-    .volver{
-        left:15px;
-        bottom:18px;
-        font-size:14px;
-    }
-
-    .musica{
-        right:15px;
-        bottom:15px;
-    }
-
 }
-
 </style>
-
 </head>
-
 
 <body>
 
+<header>
+    <h1>SÁBADO SANTO</h1>
+    <div class="linea"></div>
+    <p class="subtitulo">SEMANA SANTA DE JEREZ</p>
+</header>
 
-<div class="escenario">
+<main class="contenedor">
 
-    <div class="marco">
+    <!-- ESCENA 1 -->
+    <section class="slide activo">
+        <div class="pareja">
 
-        <div class="titulo">
-            SÁBADO
+            <div class="titular">
+                <img src="image_b6eb00db.jpg"
+                     alt="Santísimo Cristo de la Caridad">
+                <h2 class="nombre">
+                    Santísimo Cristo de la Caridad
+                </h2>
+            </div>
+
+            <div class="titular">
+                <img src="image_8704c936.jpg"
+                     alt="Madre de Dios del Patrocinio">
+                <h2 class="nombre">
+                    Madre de Dios del Patrocinio
+                </h2>
+            </div>
+
         </div>
+    </section>
 
+    <!-- ESCENA 2 -->
+    <section class="slide">
+        <div class="pareja">
 
-        <!-- IMAGEN 1 -->
+            <div class="titular">
+                <img src="image_f36c37dd.jpg"
+                     alt="Sagrada Mortaja de Nuestro Señor Jesucristo">
+                <h2 class="nombre">
+                    Sagrada Mortaja de Nuestro Señor Jesucristo
+                </h2>
+            </div>
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/7c355b57-721a-4c35-a290-f9d571d7f518_16-9-aspect-ratio_1600w_0.webp"
-            alt="Sábado">
+            <div class="titular">
+                <img src="image_12579c8b.jpg"
+                     alt="Nuestra Señora Reina de los Ángeles">
+                <h2 class="nombre">
+                    Nuestra Señora Reina de los Ángeles
+                </h2>
+            </div>
 
+        </div>
+    </section>
 
-        <!-- IMAGEN 2 -->
+    <!-- ESCENA 3: CRISTO DE LAS ALMAS SOLO -->
+    <section class="slide individual">
+        <div class="pareja">
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/f3714690-4ac3-4da2-bcfa-e4ed3fc84826_16-9-aspect-ratio_1600w_0.webp"
-            alt="Sábado">
+            <div class="titular">
+                <img src="image_dffcf9ad.jpg"
+                     alt="Santísimo Cristo de las Almas">
+                <h2 class="nombre">
+                    Santísimo Cristo de las Almas
+                </h2>
+            </div>
 
+        </div>
+    </section>
 
-        <!-- IMAGEN 3 -->
+</main>
 
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/ac421cb0-42bc-4aaa-a1b0-8c4ef5b36538_source-aspect-ratio_1600w_0.webp"
-            alt="Sábado">
-
-
-        <!-- IMAGEN 4 -->
-
-        <img
-            class="foto"
-            src="https://www.lunadenisan.com/wp-content/uploads/2025/04/488259100_1005746631718974_5708504816807587752_n-1024x683.jpg"
-            alt="Sábado">
-
-
-        <!-- IMAGEN 5 -->
-
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/aadb22a6-ba2a-40fa-ad4b-e25e8239de8e_source-aspect-ratio_1600w_0.webp"
-            alt="Sábado">
-
-
-        <!-- IMAGEN 6 -->
-
-        <img
-            class="foto"
-            src="https://static.grupojoly.com/clip/4fb6e2b4-2d50-45e1-8dfb-942591cd4506_source-aspect-ratio_1600w_0.webp"
-            alt="Sábado">
-
-    </div>
-
+<div class="controles">
+    <button onclick="anterior()">ANTERIOR</button>
+    <button onclick="siguiente()">SIGUIENTE</button>
 </div>
 
+<div class="indicadores">
+    <span class="punto activo" onclick="mostrar(0)"></span>
+    <span class="punto" onclick="mostrar(1)"></span>
+    <span class="punto" onclick="mostrar(2)"></span>
+</div>
 
-<!-- VOLVER A GALERÍA -->
+<div class="musica">
+    <button id="botonMusica" onclick="alternarMusica()">
+        ESCUCHAR MARCHA
+    </button>
+    <p id="estadoMusica">MÚSICA DEL SÁBADO SANTO</p>
+</div>
 
-<a href="galeria.html" class="volver">
-    ← GALERÍA
-</a>
-
-
-<!-- BOTÓN DE MÚSICA -->
-
-<button class="musica" id="botonMusica">
-    ♪
-</button>
-
-
-<!-- YOUTUBE -->
-
+<!-- REPRODUCTOR DE YOUTUBE OCULTO -->
 <iframe
-    id="youtube"
-    class="youtube"
-    src="https://www.youtube.com/embed/F0QWEbPxXRc?start=0&enablejsapi=1&playsinline=1&controls=0&loop=1&playlist=F0QWEbPxXRc"
-    allow="autoplay">
+    id="reproductor"
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/GCuDBo4F-Ac?start=3459&enablejsapi=1"
+    title="Marcha del Sábado Santo"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    style="display:none">
 </iframe>
 
+<a href="index.html" class="volver">
+    VOLVER A SEMANA SANTA DE JEREZ
+</a>
+
+<footer>
+    LA PASIÓN DE JEREZ
+</footer>
 
 <script>
+let actual = 0;
+const escenas = document.querySelectorAll(".slide");
+const puntos = document.querySelectorAll(".punto");
 
-const boton = document.getElementById("botonMusica");
+let intervalo = setInterval(siguiente, 10000);
 
-const youtube = document.getElementById("youtube");
+function mostrar(numero) {
+    escenas[actual].classList.remove("activo");
+    puntos[actual].classList.remove("activo");
 
-let sonando = false;
+    actual = (numero + escenas.length) % escenas.length;
 
+    escenas[actual].classList.add("activo");
+    puntos[actual].classList.add("activo");
+}
 
-boton.addEventListener("click", function(){
+function siguiente() {
+    mostrar(actual + 1);
+}
 
-    if(!sonando){
+function anterior() {
+    mostrar(actual - 1);
+}
 
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"playVideo","args":""}',
-            "*"
-        );
+function reiniciarIntervalo() {
+    clearInterval(intervalo);
+    intervalo = setInterval(siguiente, 10000);
+}
 
-        boton.textContent = "Ⅱ";
-
-        sonando = true;
-
-    }else{
-
-        youtube.contentWindow.postMessage(
-            '{"event":"command","func":"pauseVideo","args":""}',
-            "*"
-        );
-
-        boton.textContent = "♪";
-
-        sonando = false;
-
-    }
-
+document.querySelectorAll(".controles button").forEach(boton => {
+    boton.addEventListener("click", reiniciarIntervalo);
 });
 
+puntos.forEach(punto => {
+    punto.addEventListener("click", reiniciarIntervalo);
+});
+
+let reproduciendo = false;
+
+function alternarMusica() {
+    const reproductor = document.getElementById("reproductor");
+    const boton = document.getElementById("botonMusica");
+    const estado = document.getElementById("estadoMusica");
+
+    if (!reproduciendo) {
+        reproductor.src =
+            "https://www.youtube.com/embed/GCuDBo4F-Ac?start=3459&autoplay=1&enablejsapi=1";
+
+        boton.textContent = "PAUSAR MARCHA";
+        estado.textContent = "MARCHA EN REPRODUCCIÓN";
+        reproduciendo = true;
+    } else {
+        reproductor.src = "";
+        boton.textContent = "ESCUCHAR MARCHA";
+        estado.textContent = "MÚSICA DEL SÁBADO SANTO";
+        reproduciendo = false;
+    }
+}
 </script>
 
-
 </body>
-
 </html>
+
+
 
