@@ -1,0 +1,297 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Domingo de Resurrección | Semana Santa de Jerez</title>
+
+<style>
+:root {
+    --negro: #080808;
+    --dorado: #d4b574;
+    --marfil: #e8e0d1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--negro);
+    color: var(--marfil);
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    text-align: center;
+}
+
+header {
+    padding: 40px 15px 20px;
+}
+
+h1 {
+    color: var(--dorado);
+    font-size: clamp(27px, 5vw, 48px);
+    font-weight: normal;
+    letter-spacing: 4px;
+    line-height: 1.4;
+}
+
+.subtitulo {
+    color: var(--marfil);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+}
+
+.linea {
+    width: 110px;
+    height: 1px;
+    background: var(--dorado);
+    margin: 25px auto;
+}
+
+.contenedor {
+    width: 94%;
+    max-width: 1050px;
+    margin: 20px auto;
+}
+
+/* IMAGEN DEL RESUCITADO */
+
+.imagen-principal {
+    width: 100%;
+    max-width: 850px;
+    height: 690px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+
+    filter: drop-shadow(0 0 28px rgba(212,181,116,0.16));
+
+    -webkit-mask-image: radial-gradient(
+        ellipse 78% 88% at 50% 48%,
+        black 62%,
+        rgba(0,0,0,0.9) 75%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 78% 88% at 50% 48%,
+        black 62%,
+        rgba(0,0,0,0.9) 75%,
+        transparent 100%
+    );
+}
+
+.nombre {
+    color: var(--dorado);
+    font-size: clamp(19px, 3vw, 26px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    margin: 25px 10px 20px;
+    text-transform: uppercase;
+}
+
+.frase {
+    max-width: 700px;
+    margin: 25px auto 35px;
+    color: var(--marfil);
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.9;
+    padding: 0 15px;
+}
+
+.musica {
+    margin: 40px auto;
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+    padding: 14px 28px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--dorado);
+    color: var(--negro);
+}
+
+#estadoMusica {
+    color: var(--dorado);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 14px;
+}
+
+.volver {
+    display: inline-block;
+    color: var(--dorado);
+    text-decoration: none;
+    border: 1px solid var(--dorado);
+    padding: 14px 25px;
+    margin: 25px auto 50px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.volver:hover {
+    background: var(--dorado);
+    color: var(--negro);
+}
+
+footer {
+    color: #998b70;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 22px;
+}
+
+/* MÓVILES */
+
+@media (max-width: 700px) {
+    header {
+        padding-top: 30px;
+    }
+
+    .imagen-principal {
+        height: auto;
+        max-height: 650px;
+        max-width: 100%;
+    }
+
+    .nombre {
+        font-size: 19px;
+    }
+
+    .frase {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>DOMINGO DE RESURRECCIÓN</h1>
+
+    <div class="linea"></div>
+
+    <p class="subtitulo">
+        SEMANA SANTA DE JEREZ
+    </p>
+
+</header>
+
+<main class="contenedor">
+
+    <img
+        class="imagen-principal"
+        src="image.jpg"
+        alt="Nuestro Señor Jesucristo en su Resurrección"
+    >
+
+    <h2 class="nombre">
+        Nuestro Señor Jesucristo en su Resurrección
+    </h2>
+
+    <div class="linea"></div>
+
+    <p class="frase">
+        «La muerte no tiene la última palabra.
+        La luz ha vencido a las tinieblas
+        y la esperanza vuelve a renacer».
+    </p>
+
+</main>
+
+<!-- MÚSICA -->
+
+<div class="musica">
+
+    <button id="botonMusica" onclick="alternarMusica()">
+        ESCUCHAR MARCHA
+    </button>
+
+    <p id="estadoMusica">
+        LA RESURRECCIÓN DE CRISTO · A.M. SAN JUAN
+    </p>
+
+</div>
+
+<!-- REPRODUCTOR OCULTO -->
+
+<iframe
+    id="reproductor"
+    width="0"
+    height="0"
+    src="about:blank"
+    title="La Resurrección de Cristo - Agrupación Musical San Juan"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    style="display:none">
+</iframe>
+
+<a href="index.html" class="volver">
+    VOLVER A SEMANA SANTA DE JEREZ
+</a>
+
+<footer>
+    LA PASIÓN DE JEREZ
+</footer>
+
+<script>
+
+let reproduciendo = false;
+
+function alternarMusica() {
+
+    const reproductor = document.getElementById("reproductor");
+    const boton = document.getElementById("botonMusica");
+    const estado = document.getElementById("estadoMusica");
+
+    if (!reproduciendo) {
+
+        reproductor.src =
+            "https://www.youtube.com/embed/7_O-YNv3h1g?autoplay=1";
+
+        boton.textContent = "DETENER MARCHA";
+        estado.textContent = "MARCHA EN REPRODUCCIÓN";
+
+        reproduciendo = true;
+
+    } else {
+
+        reproductor.src = "about:blank";
+
+        boton.textContent = "ESCUCHAR MARCHA";
+        estado.textContent =
+            "LA RESURRECCIÓN DE CRISTO · A.M. SAN JUAN";
+
+        reproduciendo = false;
+    }
+}
+
+</script>
+
+</body>
+</html>
+
+
