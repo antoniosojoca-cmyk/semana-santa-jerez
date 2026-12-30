@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -305,6 +306,29 @@ footer {
         </div>
     </section>
 
+    <!-- ESCENA 4: CALVARIO Y PIEDAD -->
+    <section class="slide">
+        <div class="pareja">
+
+            <div class="titular">
+                <img src="image_5b92e46a.jpg"
+                     alt="Santísimo Cristo del Calvario en su Santo Entierro">
+                <h2 class="nombre">
+                    Santísimo Cristo del Calvario en su Santo Entierro
+                </h2>
+            </div>
+
+            <div class="titular">
+                <img src="image_4312594.jpg"
+                     alt="Nuestra Señora de la Piedad">
+                <h2 class="nombre">
+                    Nuestra Señora de la Piedad
+                </h2>
+            </div>
+
+        </div>
+    </section>
+
 </main>
 
 <div class="controles">
@@ -316,6 +340,7 @@ footer {
     <span class="punto activo" onclick="mostrar(0)"></span>
     <span class="punto" onclick="mostrar(1)"></span>
     <span class="punto" onclick="mostrar(2)"></span>
+    <span class="punto" onclick="mostrar(3)"></span>
 </div>
 
 <div class="musica">
@@ -330,7 +355,7 @@ footer {
     id="reproductor"
     width="0"
     height="0"
-    src="https://www.youtube.com/embed/GCuDBo4F-Ac?start=3459&enablejsapi=1"
+    src="about:blank"
     title="Marcha del Sábado Santo"
     frameborder="0"
     allow="autoplay; encrypted-media"
@@ -347,6 +372,7 @@ footer {
 
 <script>
 let actual = 0;
+
 const escenas = document.querySelectorAll(".slide");
 const puntos = document.querySelectorAll(".punto");
 
@@ -392,13 +418,14 @@ function alternarMusica() {
 
     if (!reproduciendo) {
         reproductor.src =
-            "https://www.youtube.com/embed/GCuDBo4F-Ac?start=3459&autoplay=1&enablejsapi=1";
+            "https://www.youtube.com/embed/GCuDBo4F-Ac?start=3459&autoplay=1";
 
-        boton.textContent = "PAUSAR MARCHA";
+        boton.textContent = "DETENER MARCHA";
         estado.textContent = "MARCHA EN REPRODUCCIÓN";
         reproduciendo = true;
     } else {
-        reproductor.src = "";
+        reproductor.src = "about:blank";
+
         boton.textContent = "ESCUCHAR MARCHA";
         estado.textContent = "MÚSICA DEL SÁBADO SANTO";
         reproduciendo = false;
@@ -408,6 +435,8 @@ function alternarMusica() {
 
 </body>
 </html>
+
+
 
 
 
